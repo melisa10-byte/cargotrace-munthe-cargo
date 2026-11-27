@@ -34,5 +34,11 @@ class ExampleTest extends TestCase
         $this->actingAs($admin)->get('/notifications')->assertStatus(200);
         $this->actingAs($admin)->get('/admin/users')->assertStatus(200);
         $this->actingAs($admin)->get('/admin/audit-logs')->assertStatus(200);
+
+        // Bilingual switcher verification (ID -> EN)
+        $this->actingAs($admin)->get('/lang/id')->assertRedirect();
+        $this->actingAs($admin)->get('/dashboard')->assertStatus(200)->assertSee('Dasbor Operasional');
+        $this->actingAs($admin)->get('/lang/en')->assertRedirect();
+        $this->actingAs($admin)->get('/dashboard')->assertStatus(200)->assertSee('Operations Dashboard');
     }
 }

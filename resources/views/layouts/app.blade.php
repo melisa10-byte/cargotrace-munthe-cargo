@@ -1,10 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ app()->getLocale() }}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', 'Dashboard') - Munthe Cargo</title>
+    <meta name="app-locale" content="{{ app()->getLocale() }}">
+    <title>@yield('title', __('ui.dashboard.title')) - Munthe Cargo</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
     <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" crossorigin="" />
@@ -20,6 +21,7 @@
     $unreadNotificationsCount = \App\Models\Notification::where('user_id', $currentUser->id)
         ->where('is_read', false)
         ->count();
+    $activeLocale = app()->getLocale();
 @endphp
 
 <!-- Sidebar -->
@@ -33,7 +35,7 @@
     </div>
 
     <div class="px-4 py-3 border-b border-blue-800 bg-blue-950/40">
-        <div class="text-xs font-semibold uppercase tracking-wider text-blue-300">Signed in as</div>
+        <div class="text-xs font-semibold uppercase tracking-wider text-blue-300">{{ __('ui.nav.signed_in_as') }}</div>
         <div class="text-sm font-semibold text-white truncate">{{ $currentUser->name }}</div>
         <span class="inline-block mt-1 px-2 py-0.5 text-[11px] font-semibold rounded bg-blue-700 text-blue-100 uppercase">
             {{ $currentUser->role }}
@@ -42,37 +44,37 @@
 
     <nav class="flex-1 overflow-y-auto px-3 py-4 space-y-1 text-sm">
         <a href="{{ route('dashboard') }}" class="flex items-center gap-2.5 px-3 py-2 rounded-lg {{ request()->routeIs('dashboard') ? 'bg-blue-600 text-white font-semibold shadow-sm' : 'text-blue-100 hover:bg-blue-800' }}">
-            <span>Dashboard</span>
+            <span>{{ __('ui.nav.dashboard') }}</span>
         </a>
 
         <a href="{{ route('shipments.index') }}" class="flex items-center gap-2.5 px-3 py-2 rounded-lg {{ request()->routeIs('shipments.*') ? 'bg-blue-600 text-white font-semibold shadow-sm' : 'text-blue-100 hover:bg-blue-800' }}">
-            <span>{{ $currentUser->isCustomer() ? 'My Shipments' : 'Shipments' }}</span>
+            <span>{{ $currentUser->isCustomer() ? __('ui.nav.my_shipments') : __('ui.nav.shipments') }}</span>
         </a>
 
         <a href="{{ route('exceptions.index') }}" class="flex items-center gap-2.5 px-3 py-2 rounded-lg {{ request()->routeIs('exceptions.*') ? 'bg-blue-600 text-white font-semibold shadow-sm' : 'text-blue-100 hover:bg-blue-800' }}">
-            <span>Exceptions</span>
+            <span>{{ __('ui.nav.exceptions') }}</span>
         </a>
 
         <a href="{{ route('notifications.index') }}" class="flex items-center justify-between px-3 py-2 rounded-lg {{ request()->routeIs('notifications.*') ? 'bg-blue-600 text-white font-semibold shadow-sm' : 'text-blue-100 hover:bg-blue-800' }}">
-            <span>Notifications</span>
+            <span>{{ __('ui.nav.notifications') }}</span>
             @if ($unreadNotificationsCount > 0)
                 <span class="px-2 py-0.5 text-xs font-bold rounded-full bg-rose-500 text-white">{{ $unreadNotificationsCount }}</span>
             @endif
         </a>
 
         @if ($currentUser->isAdmin())
-            <div class="pt-4 pb-1 px-3 text-[11px] font-semibold uppercase tracking-wider text-blue-300">Administration</div>
+            <div class="pt-4 pb-1 px-3 text-[11px] font-semibold uppercase tracking-wider text-blue-300">{{ __('ui.nav.administration') }}</div>
             <a href="{{ route('carriers.index') }}" class="flex items-center gap-2.5 px-3 py-2 rounded-lg {{ request()->routeIs('carriers.*') ? 'bg-blue-600 text-white font-semibold shadow-sm' : 'text-blue-100 hover:bg-blue-800' }}">
-                <span>Carriers</span>
+                <span>{{ __('ui.nav.carriers') }}</span>
             </a>
             <a href="{{ route('locations.index') }}" class="flex items-center gap-2.5 px-3 py-2 rounded-lg {{ request()->routeIs('locations.*') ? 'bg-blue-600 text-white font-semibold shadow-sm' : 'text-blue-100 hover:bg-blue-800' }}">
-                <span>Locations</span>
+                <span>{{ __('ui.nav.locations') }}</span>
             </a>
             <a href="{{ route('admin.users.index') }}" class="flex items-center gap-2.5 px-3 py-2 rounded-lg {{ request()->routeIs('admin.users.*') ? 'bg-blue-600 text-white font-semibold shadow-sm' : 'text-blue-100 hover:bg-blue-800' }}">
-                <span>Users &amp; Thresholds</span>
+                <span>{{ __('ui.nav.users_thresholds') }}</span>
             </a>
             <a href="{{ route('admin.audit-logs.index') }}" class="flex items-center gap-2.5 px-3 py-2 rounded-lg {{ request()->routeIs('admin.audit-logs.*') ? 'bg-blue-600 text-white font-semibold shadow-sm' : 'text-blue-100 hover:bg-blue-800' }}">
-                <span>Audit Logs</span>
+                <span>{{ __('ui.nav.audit_logs') }}</span>
             </a>
         @endif
     </nav>
@@ -81,7 +83,7 @@
         <form method="POST" action="{{ route('logout') }}">
             @csrf
             <button type="submit" class="w-full px-3 py-2 rounded-lg text-sm font-medium text-blue-100 hover:bg-rose-600/20 hover:text-rose-200 text-left transition">
-                Sign Out
+                {{ __('ui.nav.sign_out') }}
             </button>
         </form>
     </div>
@@ -92,18 +94,24 @@
     <header class="h-16 bg-white border-b border-blue-100 flex items-center justify-between px-4 sm:px-6 sticky top-0 z-30">
         <div class="flex items-center gap-3">
             <button type="button" onclick="document.getElementById('sidebar').classList.remove('-translate-x-full')" class="lg:hidden p-2 rounded-lg border border-blue-200 text-blue-700">
-                Menu
+                {{ __('ui.common.menu') }}
             </button>
-            <h1 class="text-lg sm:text-xl font-bold text-blue-950 truncate">@yield('header', 'Dashboard')</h1>
+            <h1 class="text-lg sm:text-xl font-bold text-blue-950 truncate">@yield('header', __('ui.dashboard.title'))</h1>
         </div>
         <div class="flex items-center gap-3 text-sm">
+            <!-- Bilingual Language Switcher (EN / ID) -->
+            <div class="inline-flex rounded-lg border border-blue-200 bg-blue-50/70 p-0.5 text-xs font-semibold">
+                <a href="{{ route('lang.switch', 'en') }}" class="px-2 py-1 rounded-md {{ $activeLocale === 'en' ? 'bg-blue-600 text-white shadow-sm' : 'text-blue-800 hover:bg-blue-100' }}">EN</a>
+                <a href="{{ route('lang.switch', 'id') }}" class="px-2 py-1 rounded-md {{ $activeLocale === 'id' ? 'bg-blue-600 text-white shadow-sm' : 'text-blue-800 hover:bg-blue-100' }}">ID</a>
+            </div>
+
             @if ($currentUser->hasRole('admin', 'operator'))
                 <a href="{{ route('shipments.create') }}" class="inline-flex items-center px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs sm:text-sm">
-                    + New Shipment
+                    {{ __('ui.nav.new_shipment') }}
                 </a>
             @endif
             <a href="{{ route('notifications.index') }}" class="text-blue-700 hover:text-blue-900 font-medium text-xs sm:text-sm">
-                Alerts ({{ $unreadNotificationsCount }})
+                {{ __('ui.nav.alerts') }} ({{ $unreadNotificationsCount }})
             </a>
         </div>
     </header>

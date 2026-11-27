@@ -1,16 +1,16 @@
 @extends('layouts.app')
 
-@section('title', 'Notifications')
-@section('header', 'In-App Notifications')
+@section('title', __('ui.notifications.title'))
+@section('header', __('ui.notifications.header'))
 
 @section('content')
 <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
     <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between">
-        <h2 class="text-sm font-bold text-slate-900">Your Alerts ({{ $notifications->total() }})</h2>
+        <h2 class="text-sm font-bold text-slate-900">{{ __('ui.notifications.your_alerts', ['total' => $notifications->total()]) }}</h2>
         <form method="POST" action="{{ route('notifications.read-all') }}">
             @csrf
             <button type="submit" class="px-3 py-1.5 rounded-lg bg-blue-700 hover:bg-blue-800 text-white text-xs font-semibold">
-                Mark All as Read
+                {{ __('ui.notifications.mark_all_read') }}
             </button>
         </form>
     </div>
@@ -30,7 +30,7 @@
                     <div class="text-[11px] text-slate-400">
                         {{ $notif->created_at?->diffForHumans() }}
                         @if ($notif->shipment)
-                            &bull; <a href="{{ route('shipments.show', $notif->shipment) }}" class="text-blue-600 hover:underline">View {{ $notif->shipment->shipment_number }}</a>
+                            &bull; <a href="{{ route('shipments.show', $notif->shipment) }}" class="text-blue-600 hover:underline">{{ __('ui.notifications.view_shipment', ['number' => $notif->shipment->shipment_number]) }}</a>
                         @endif
                     </div>
                 </div>
@@ -40,13 +40,13 @@
                         @csrf
                         @method('PATCH')
                         <button type="submit" class="px-2.5 py-1 rounded border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-50">
-                            Mark Read
+                            {{ __('ui.notifications.mark_read') }}
                         </button>
                     </form>
                 @endif
             </div>
         @empty
-            <div class="p-8 text-center text-sm text-slate-500">No notifications yet.</div>
+            <div class="p-8 text-center text-sm text-slate-500">{{ __('ui.notifications.none') }}</div>
         @endforelse
     </div>
 

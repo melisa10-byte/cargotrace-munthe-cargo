@@ -13,6 +13,15 @@ use App\Http\Controllers\Web\TrackingController;
 use App\Http\Controllers\Web\UserController;
 use Illuminate\Support\Facades\Route;
 
+Route::get('/lang/{locale}', function (string $locale) {
+    if (! in_array($locale, ['en', 'id'], true)) {
+        abort(400);
+    }
+    session(['locale' => $locale]);
+
+    return back();
+})->name('lang.switch');
+
 Route::get('/', function () {
     return auth()->check()
         ? redirect()->route('dashboard')
