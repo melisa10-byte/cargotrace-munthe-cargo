@@ -94,8 +94,8 @@
     <!-- Map + Weather Card -->
     <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm space-y-3 flex flex-col">
         <div class="flex items-center justify-between">
-            <h3 class="text-sm font-bold text-slate-900">Peta Rute Pengiriman</h3>
-            <a href="{{ route('shipments.map', $shipment) }}" class="text-xs font-semibold text-sky-600 hover:underline">Perbesar Peta</a>
+            <h3 class="text-sm font-bold text-slate-900">Route Map</h3>
+            <a href="{{ route('shipments.map', $shipment) }}" class="text-xs font-semibold text-sky-600 hover:underline">Expand</a>
         </div>
         <div id="shipment-detail-map" class="w-full h-64 rounded-lg border border-slate-200 z-0"></div>
 
@@ -104,7 +104,7 @@
                 <button type="button"
                         onclick="CargoTrace.loadWeatherWidget(this, 'detail-weather-box', {{ $shipment->destination->latitude }}, {{ $shipment->destination->longitude }})"
                         class="w-full px-3 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-slate-700">
-                    Cek Cuaca di {{ $shipment->destination->city }}
+                    Check Weather at {{ $shipment->destination->city }}
                 </button>
                 <div id="detail-weather-box"></div>
             </div>
