@@ -1,5 +1,5 @@
 /**
- * CargoTrace Vanilla JavaScript Utilities (Fetch API, Leaflet Map, Dynamic Forms)
+ * Utilitas JavaScript CargoTrace (Fetch API, Peta Leaflet + OpenStreetMap, Form Dinamis)
  */
 window.CargoTrace = (() => {
     const csrfToken = () =>
@@ -17,25 +17,50 @@ window.CargoTrace = (() => {
 
         const data = await response.json().catch(() => ({}));
         if (!response.ok) {
-            throw new Error(data.message || `Request failed (${response.status})`);
+            throw new Error(data.message || `Permintaan gagal (${response.status})`);
         }
         return data;
     }
 
     /**
-     * Initialize a Leaflet.js + OpenStreetMap route map with Origin, Destination,
-     * and Tracking Event markers plus route polyline.
+     * Inisialisasi peta rute Leaflet.js + OpenStreetMap dengan marker Asal, Tujuan,
+     * Titik Pelacakan, dan garis rute dalam Bahasa Indonesia.
      */
     function initShipmentMap(containerId, config) {
         const el = document.getElementById(containerId);
         if (!el || typeof L === 'undefined') return null;
 
-        const map = L.map(containerId).setView([1.3521, 103.8198], 4);
+        const map = L.map(containerId, {
+            zoomControl: false,
+        }).setView([-2.5489, 118.0149], 4);
 
-        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-            maxZoom: 19,
-            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+        L.control.zoom({
+            zoomInTitle: 'Perbesar peta',
+            zoomOutTitle: 'Perkecil peta',
         }).addTo(map);
+
+        // Layer utama menggunakan data OpenStreetMap dengan label alfabet Latin yang bersih
+        const osmLatinLayer = L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+            maxZoom: 19,
+            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">Kontributor OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>',
+        });
+
+        // Layer alternatif OpenStreetMap Standar
+        const osmStandardLayer = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            maxZoom: 19,
+            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">Kontributor OpenStreetMap</a>',
+        });
+
+        osmLatinLayer.addTo(map);
+
+        L.control.layers(
+            {
+                'Peta OSM (Label Latin)': osmLatinLayer,
+                'OpenStreetMap Standar': osmStandardLayer,
+            },
+            null,
+            { position: 'topright' }
+        ).addTo(map);
 
         const points = [];
 
@@ -47,14 +72,27 @@ window.CargoTrace = (() => {
                 iconAnchor: [14, 14],
             });
 
+        const translateStatus = (status) => ({
+            CREATED: 'DIBUAT (CREATED)',
+            BOOKED: 'DIPESAN (BOOKED)',
+            PICKED_UP: 'DIJEMPUT (PICKED_UP)',
+            IN_TRANSIT: 'DALAM PERJALANAN (IN_TRANSIT)',
+            DELIVERED: 'TERKIRIM (DELIVERED)',
+        }[status] || status);
+
+        const translateEventType = (type) => ({
+            STATUS_UPDATE: 'Pembaruan Status',
+            EXCEPTION: 'Kendala / Exception',
+        }[type] || type);
+
         if (config.origin && config.origin.lat != null && config.origin.lng != null) {
             const latLng = [Number(config.origin.lat), Number(config.origin.lng)];
             points.push(latLng);
-            L.marker(latLng, { icon: makePin('#0284c7', 'O') })
+            L.marker(latLng, { icon: makePin('#0284c7', 'A') })
                 .addTo(map)
                 .bindPopup(
-                    `<strong>Origin:</strong> ${escapeHtml(config.origin.name)}<br>` +
-                    `<strong>Code:</strong> ${escapeHtml(config.origin.code || '-')}`
+                    `<strong>Lokasi Asal:</strong> ${escapeHtml(config.origin.name)}<br>` +
+                    `<strong>Kode Lokasi:</strong> ${escapeHtml(config.origin.code || '-')}`
                 );
         }
 
@@ -70,11 +108,12 @@ window.CargoTrace = (() => {
                     L.marker(latLng, { icon: makePin(color, badge) })
                         .addTo(map)
                         .bindPopup(
-                            `<div style="min-width:180px">` +
-                            `<div style="font-weight:700;color:${color}">${escapeHtml(ev.status)} (${escapeHtml(ev.event_type)})</div>` +
-                            `<div><strong>Location:</strong> ${escapeHtml(ev.location_name)}</div>` +
-                            `<div><strong>Time:</strong> ${escapeHtml(ev.occurred_at)}</div>` +
-                            `<div style="margin-top:4px;font-size:12px;color:#475569">${escapeHtml(ev.description)}</div>` +
+                            `<div style="min-width:190px">` +
+                            `<div style="font-weight:700;color:${color}">${escapeHtml(translateStatus(ev.status))}</div>` +
+                            `<div style="font-size:11px;color:#64748b;margin-bottom:4px">${escapeHtml(translateEventType(ev.event_type))}</div>` +
+                            `<div><strong>Lokasi:</strong> ${escapeHtml(ev.location_name)}</div>` +
+                            `<div><strong>Waktu:</strong> ${escapeHtml(ev.occurred_at)}</div>` +
+                            `<div style="margin-top:4px;font-size:12px;color:#475569"><strong>Keterangan:</strong> ${escapeHtml(ev.description)}</div>` +
                             `</div>`
                         );
                 }
@@ -84,11 +123,11 @@ window.CargoTrace = (() => {
         if (config.destination && config.destination.lat != null && config.destination.lng != null) {
             const latLng = [Number(config.destination.lat), Number(config.destination.lng)];
             points.push(latLng);
-            L.marker(latLng, { icon: makePin('#16a34a', 'D') })
+            L.marker(latLng, { icon: makePin('#16a34a', 'T') })
                 .addTo(map)
                 .bindPopup(
-                    `<strong>Destination:</strong> ${escapeHtml(config.destination.name)}<br>` +
-                    `<strong>Code:</strong> ${escapeHtml(config.destination.code || '-')}`
+                    `<strong>Lokasi Tujuan:</strong> ${escapeHtml(config.destination.name)}<br>` +
+                    `<strong>Kode Lokasi:</strong> ${escapeHtml(config.destination.code || '-')}`
                 );
         }
 
@@ -108,22 +147,22 @@ window.CargoTrace = (() => {
     }
 
     /**
-     * Load live weather observation via Laravel HTTP Client proxy endpoint.
+     * Memuat pengamatan cuaca langsung melalui endpoint proxy Laravel HTTP Client.
      */
     async function loadWeatherWidget(buttonEl, targetId, lat, lon) {
         const target = document.getElementById(targetId);
         if (!target) return;
 
         buttonEl.disabled = true;
-        target.innerHTML = '<span class="text-xs text-slate-500">Fetching live weather data...</span>';
+        target.innerHTML = '<span class="text-xs text-slate-500">Mengambil data cuaca langsung...</span>';
 
         try {
             const res = await fetchJson(`/external/weather?lat=${encodeURIComponent(lat)}&lon=${encodeURIComponent(lon)}`);
             const w = res.data;
             target.innerHTML = `
                 <div class="rounded-lg bg-sky-50 border border-sky-200 p-3 text-xs text-slate-700 space-y-1">
-                    <div class="font-semibold text-sky-900">Weather Observation (${escapeHtml(res.provider)})</div>
-                    <div>Condition: <strong>${escapeHtml(w.condition)}</strong> | Temp: <strong>${w.temperature_c}&deg;C</strong> | Wind: <strong>${w.wind_speed_kmh} km/h</strong></div>
+                    <div class="font-semibold text-sky-900">Pengamatan Cuaca (${escapeHtml(res.provider)})</div>
+                    <div>Kondisi: <strong>${escapeHtml(w.condition)}</strong> | Suhu: <strong>${w.temperature_c}&deg;C</strong> | Angin: <strong>${w.wind_speed_kmh} km/jam</strong></div>
                     <div class="text-[11px] text-slate-500">${escapeHtml(res.disclaimer || '')}</div>
                 </div>
             `;
@@ -135,30 +174,30 @@ window.CargoTrace = (() => {
     }
 
     /**
-     * Lookup coordinates using OpenStreetMap Nominatim proxy endpoint.
+     * Mencari koordinat lokasi menggunakan endpoint proxy Nominatim OpenStreetMap.
      */
     async function geocodeLookup(queryInputId, latInputId, lonInputId, statusElId) {
         const query = document.getElementById(queryInputId)?.value?.trim();
         const statusEl = document.getElementById(statusElId);
 
         if (!query) {
-            if (statusEl) statusEl.innerHTML = '<span class="text-rose-600">Enter city/port name to geocode first.</span>';
+            if (statusEl) statusEl.innerHTML = '<span class="text-rose-600">Masukkan nama kota atau pelabuhan terlebih dahulu.</span>';
             return;
         }
 
-        if (statusEl) statusEl.innerHTML = '<span class="text-slate-500">Searching coordinates via Nominatim...</span>';
+        if (statusEl) statusEl.innerHTML = '<span class="text-slate-500">Mencari koordinat melalui Nominatim...</span>';
 
         try {
             const res = await fetchJson(`/external/geocode?q=${encodeURIComponent(query)}`);
             const first = res.data?.[0];
             if (!first) {
-                if (statusEl) statusEl.innerHTML = '<span class="text-amber-600">No coordinates found.</span>';
+                if (statusEl) statusEl.innerHTML = '<span class="text-amber-600">Koordinat tidak ditemukan.</span>';
                 return;
             }
             document.getElementById(latInputId).value = Number(first.latitude).toFixed(6);
             document.getElementById(lonInputId).value = Number(first.longitude).toFixed(6);
             if (statusEl) {
-                statusEl.innerHTML = `<span class="text-emerald-700">Found: ${escapeHtml(first.display_name)}</span>`;
+                statusEl.innerHTML = `<span class="text-emerald-700">Ditemukan: ${escapeHtml(first.display_name)}</span>`;
             }
         } catch (err) {
             if (statusEl) statusEl.innerHTML = `<span class="text-amber-700">${escapeHtml(err.message)}</span>`;
