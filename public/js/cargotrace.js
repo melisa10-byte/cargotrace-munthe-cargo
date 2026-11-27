@@ -32,10 +32,51 @@ window.CargoTrace = (() => {
 
         const map = L.map(containerId).setView([1.3521, 103.8198], 4);
 
-        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-            maxZoom: 19,
-            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
-        }).addTo(map);
+        if (typeof L.maplibreGL === 'function') {
+            const glLayer = L.maplibreGL({
+                style: 'https://tiles.openfreemap.org/styles/liberty',
+                interactive: false,
+            }).addTo(map);
+
+            map.attributionControl.addAttribution(
+                '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors | <a href="https://openfreemap.org">OpenFreeMap</a>'
+            );
+
+            const applyIndonesianLabels = () => {
+                const glMap = glLayer.getMaplibreMap?.();
+                if (!glMap) return;
+                const style = glMap.getStyle();
+                if (!style || !Array.isArray(style.layers)) return;
+
+                style.layers.forEach((layer) => {
+                    const textField = layer.layout?.['text-field'];
+                    if (
+                        layer.type === 'symbol' &&
+                        textField &&
+                        JSON.stringify(textField).includes('name')
+                    ) {
+                        glMap.setLayoutProperty(layer.id, 'text-field', [
+                            'coalesce',
+                            ['get', 'name:id'],
+                            ['get', 'name:en'],
+                            ['get', 'name:latin'],
+                            ['get', 'name'],
+                        ]);
+                    }
+                });
+            };
+
+            const glMap = glLayer.getMaplibreMap?.();
+            if (glMap) {
+                glMap.on('style.load', applyIndonesianLabels);
+                glMap.on('load', applyIndonesianLabels);
+            }
+        } else {
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                maxZoom: 19,
+                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+            }).addTo(map);
+        }
 
         const points = [];
 

@@ -161,6 +161,7 @@ See [docs/TEST_EVIDENCE.md](docs/TEST_EVIDENCE.md) for the test suite breakdown 
 - **Laravel Framework & Laravel Sanctum** (MIT License) – [laravel.com](https://laravel.com)
 - **Tailwind CSS** (MIT License) – [tailwindcss.com](https://tailwindcss.com)
 - **Leaflet.js** (BSD-2-Clause License) – [leafletjs.com](https://leafletjs.com)
-- **OpenStreetMap & Nominatim** (`© OpenStreetMap contributors`, ODbL) – [openstreetmap.org](https://www.openstreetmap.org)
+- **MapLibre GL JS & `@maplibre/maplibre-gl-leaflet`** (BSD-3-Clause / ISC License) – [maplibre.org](https://maplibre.org)
+- **OpenStreetMap, OpenFreeMap & Nominatim** (`© OpenStreetMap contributors`, ODbL) – [openstreetmap.org](https://www.openstreetmap.org), [openfreemap.org](https://openfreemap.org)
 - **Open-Meteo API** (CC BY 4.0) – [open-meteo.com](https://open-meteo.com)
 - **Chart.js** (MIT License) – [chartjs.org](https://www.chartjs.org)
