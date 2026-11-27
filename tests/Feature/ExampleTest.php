@@ -35,10 +35,19 @@ class ExampleTest extends TestCase
         $this->actingAs($admin)->get('/admin/users')->assertStatus(200);
         $this->actingAs($admin)->get('/admin/audit-logs')->assertStatus(200);
 
-        // Bilingual switcher verification (ID -> EN)
+        // Bilingual switcher verification (ID -> EN) including map page
         $this->actingAs($admin)->get('/lang/id')->assertRedirect();
         $this->actingAs($admin)->get('/dashboard')->assertStatus(200)->assertSee('Dasbor Operasional');
+        $this->actingAs($admin)->get("/shipments/{$shipment->id}/map")
+            ->assertStatus(200)
+            ->assertSee('<meta name="app-locale" content="id">', false)
+            ->assertSee('Peta Rute Pelacakan');
+
         $this->actingAs($admin)->get('/lang/en')->assertRedirect();
         $this->actingAs($admin)->get('/dashboard')->assertStatus(200)->assertSee('Operations Dashboard');
+        $this->actingAs($admin)->get("/shipments/{$shipment->id}/map")
+            ->assertStatus(200)
+            ->assertSee('<meta name="app-locale" content="en">', false)
+            ->assertSee('Tracking Route Map');
     }
 }

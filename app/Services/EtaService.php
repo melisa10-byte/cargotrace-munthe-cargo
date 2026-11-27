@@ -48,12 +48,16 @@ class EtaService
     {
         $thresholds = $this->getThresholds();
 
+        $isId = app()->getLocale() === 'id';
+
         if (! $expectedArrival || ! $estimatedArrival) {
             return [
                 'is_delayed' => false,
                 'delay_hours' => 0.0,
                 'delay_severity' => 'NONE',
-                'delay_reason' => 'Estimated arrival matches expected schedule (no delay detected).',
+                'delay_reason' => $isId
+                    ? 'Estimasi tiba sesuai dengan jadwal yang diharapkan (tidak ada keterlambatan).'
+                    : 'Estimated arrival matches expected schedule (no delay detected).',
                 'thresholds' => $thresholds,
             ];
         }
@@ -63,11 +67,17 @@ class EtaService
                 'is_delayed' => false,
                 'delay_hours' => 0.0,
                 'delay_severity' => 'NONE',
-                'delay_reason' => sprintf(
-                    'On schedule: Estimated arrival (%s) is on or before expected arrival (%s).',
-                    $estimatedArrival->toDateTimeString(),
-                    $expectedArrival->toDateTimeString()
-                ),
+                'delay_reason' => $isId
+                    ? sprintf(
+                        'Tepat waktu: Estimasi tiba (%s) sama atau lebih awal dari jadwal tiba (%s).',
+                        $estimatedArrival->toDateTimeString(),
+                        $expectedArrival->toDateTimeString()
+                    )
+                    : sprintf(
+                        'On schedule: Estimated arrival (%s) is on or before expected arrival (%s).',
+                        $estimatedArrival->toDateTimeString(),
+                        $expectedArrival->toDateTimeString()
+                    ),
                 'thresholds' => $thresholds,
             ];
         }
@@ -82,18 +92,31 @@ class EtaService
 
         $isDelayed = $delayHours > $thresholds['threshold_hours'];
 
-        $reason = sprintf(
-            'ETA (%s) exceeds expected arrival (%s) by %.2f hours. Severity: %s (configurable alert threshold: %.2f hours; rules: 0-%.0fh=LOW, >%.0f-%.0fh=MEDIUM, >%.0fh=HIGH).',
-            $estimatedArrival->toDateTimeString(),
-            $expectedArrival->toDateTimeString(),
-            $delayHours,
-            $severity,
-            $thresholds['threshold_hours'],
-            $thresholds['low_max_hours'],
-            $thresholds['low_max_hours'],
-            $thresholds['medium_max_hours'],
-            $thresholds['medium_max_hours']
-        );
+        $reason = $isId
+            ? sprintf(
+                'ETA (%s) melewati jadwal tiba (%s) sebesar %.2f jam. Tingkat keparahan: %s (ambang batas: %.2f jam; aturan: 0-%.0fj=LOW, >%.0f-%.0fj=MEDIUM, >%.0fj=HIGH).',
+                $estimatedArrival->toDateTimeString(),
+                $expectedArrival->toDateTimeString(),
+                $delayHours,
+                $severity,
+                $thresholds['threshold_hours'],
+                $thresholds['low_max_hours'],
+                $thresholds['low_max_hours'],
+                $thresholds['medium_max_hours'],
+                $thresholds['medium_max_hours']
+            )
+            : sprintf(
+                'ETA (%s) exceeds expected arrival (%s) by %.2f hours. Severity: %s (configurable alert threshold: %.2f hours; rules: 0-%.0fh=LOW, >%.0f-%.0fh=MEDIUM, >%.0fh=HIGH).',
+                $estimatedArrival->toDateTimeString(),
+                $expectedArrival->toDateTimeString(),
+                $delayHours,
+                $severity,
+                $thresholds['threshold_hours'],
+                $thresholds['low_max_hours'],
+                $thresholds['low_max_hours'],
+                $thresholds['medium_max_hours'],
+                $thresholds['medium_max_hours']
+            );
 
         return [
             'is_delayed' => $isDelayed,
@@ -153,7 +176,7 @@ class EtaService
             'is_delayed' => $shipment->is_delayed,
             'delay_hours' => $shipment->delay_hours,
             'delay_severity' => $shipment->delay_severity,
-            'delay_reason' => $shipment->delay_reason ?? $evaluation['delay_reason'],
+            'delay_reason' => $evaluation['delay_reason'],
             'thresholds' => $evaluation['thresholds'],
         ];
     }
