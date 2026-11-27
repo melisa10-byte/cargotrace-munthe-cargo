@@ -23,6 +23,7 @@ class ExampleTest extends TestCase
 
         $this->actingAs($admin)->get('/dashboard')->assertStatus(200)->assertSee('href="' . route('shipments.index') . '"', false);
         $this->actingAs($admin)->get('/shipments')->assertStatus(200);
+        $this->actingAs($admin)->get('/map')->assertStatus(200)->assertSee('global-world-map');
         $this->actingAs($admin)->get('/shipments/create')->assertStatus(200);
         $this->actingAs($admin)->get("/shipments/{$shipment->id}")->assertStatus(200);
         $this->actingAs($admin)->get("/shipments/{$shipment->id}/edit")->assertStatus(200);

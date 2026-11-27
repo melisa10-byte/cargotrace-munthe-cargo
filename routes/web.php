@@ -58,6 +58,7 @@ Route::middleware(['auth', 'role'])->group(function () {
     });
 
     Route::get('/shipments', [ShipmentController::class, 'index'])->name('shipments.index');
+    Route::get('/map', [ShipmentController::class, 'worldMap'])->name('map.index');
     Route::get('/shipments/{shipment}', [ShipmentController::class, 'show'])->name('shipments.show');
     Route::get('/shipments/{shipment}/timeline', [ShipmentController::class, 'timeline'])->name('shipments.timeline');
     Route::get('/shipments/{shipment}/map', [ShipmentController::class, 'map'])->name('shipments.map');

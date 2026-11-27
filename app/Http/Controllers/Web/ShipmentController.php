@@ -157,4 +157,99 @@ class ShipmentController extends Controller
 
         return view('shipments.map', compact('shipment'));
     }
+
+    public function worldMap(Request $request): View
+    {
+        $this->authorize('viewAny', Shipment::class);
+
+        $user = $request->user();
+        $query = Shipment::query()
+            ->with(['customer', 'carrier', 'origin', 'destination', 'trackingEvents'])
+            ->withCount('openExceptions');
+
+        if ($user->isCustomer()) {
+            $query->where('customer_id', $user->id);
+        }
+
+        if ($request->filled('search')) {
+            $search = trim((string) $request->query('search'));
+            $query->where(function ($q) use ($search) {
+                $q->where('shipment_number', 'like', "%{$search}%")
+                    ->orWhere('reference_number', 'like', "%{$search}%")
+                    ->orWhere('cargo_type', 'like', "%{$search}%");
+            });
+        }
+
+        if ($request->filled('status')) {
+            $query->where('current_status', $request->query('status'));
+        }
+
+        if ($request->query('delayed') === '1') {
+            $query->where('is_delayed', true);
+        } elseif ($request->query('delayed') === '0') {
+            $query->where('is_delayed', false);
+        }
+
+        $shipments = $query->latest()->get();
+
+        $mapShipments = $shipments->map(function (Shipment $s) {
+            $eta = $this->etaService->explain($s);
+            $latestWithCoords = $s->trackingEvents
+                ->filter(fn ($e) => $e->latitude !== null && $e->longitude !== null)
+                ->last();
+
+            return [
+                'id' => $s->id,
+                'shipment_number' => $s->shipment_number,
+                'reference_number' => $s->reference_number,
+                'carrier' => $s->carrier->name,
+                'customer' => $s->customer->name,
+                'cargo_type' => $s->cargo_type,
+                'current_status' => $s->current_status,
+                'current_location' => $s->current_location,
+                'is_delayed' => $s->is_delayed,
+                'delay_hours' => $s->delay_hours,
+                'delay_severity' => $s->delay_severity,
+                'delay_reason' => $eta['delay_reason'],
+                'expected_arrival' => $s->expected_arrival?->format('Y-m-d H:i'),
+                'estimated_arrival' => $s->estimated_arrival?->format('Y-m-d H:i'),
+                'open_exceptions_count' => (int) $s->open_exceptions_count,
+                'detail_url' => route('shipments.show', $s),
+                'timeline_url' => route('shipments.timeline', $s),
+                'map_url' => route('shipments.map', $s),
+                'origin' => [
+                    'name' => "{$s->origin->name}, {$s->origin->city}",
+                    'code' => $s->origin->code,
+                    'lat' => $s->origin->latitude,
+                    'lng' => $s->origin->longitude,
+                ],
+                'destination' => [
+                    'name' => "{$s->destination->name}, {$s->destination->city}",
+                    'code' => $s->destination->code,
+                    'lat' => $s->destination->latitude,
+                    'lng' => $s->destination->longitude,
+                ],
+                'current_coords' => [
+                    'lat' => $latestWithCoords?->latitude ?? $s->origin->latitude,
+                    'lng' => $latestWithCoords?->longitude ?? $s->origin->longitude,
+                ],
+                'events' => $s->trackingEvents->map(fn ($e) => [
+                    'status' => $e->status,
+                    'event_type' => $e->event_type,
+                    'location_name' => $e->location_name,
+                    'occurred_at' => $e->occurred_at?->format('Y-m-d H:i'),
+                    'description' => $e->description,
+                    'lat' => $e->latitude,
+                    'lng' => $e->longitude,
+                ])->values()->all(),
+            ];
+        })->values()->all();
+
+        return view('map.index', [
+            'shipments' => $shipments,
+            'mapShipments' => $mapShipments,
+            'statuses' => Shipment::STATUSES,
+            'filters' => $request->all(),
+        ]);
+    }
 }

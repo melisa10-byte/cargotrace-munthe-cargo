@@ -145,5 +145,9 @@ class AuthAndAccessTest extends TestCase
         // Other customer forbidden
         $this->actingAs($cust2)->get("/shipments/{$shipment->id}")->assertStatus(403);
         $this->actingAs($cust2, 'sanctum')->getJson("/api/shipments/{$shipment->id}")->assertStatus(403);
+
+        // Global map isolates shipments per customer
+        $this->actingAs($cust1)->get('/map')->assertStatus(200)->assertSee('CT-TEST-0001');
+        $this->actingAs($cust2)->get('/map')->assertStatus(200)->assertDontSee('CT-TEST-0001');
     }
 }

@@ -51,6 +51,10 @@
             <span>{{ $currentUser->isCustomer() ? __('ui.nav.my_shipments') : __('ui.nav.shipments') }}</span>
         </a>
 
+        <a href="{{ route('map.index') }}" class="flex items-center gap-2.5 px-3 py-2 rounded-lg {{ request()->routeIs('map.index') ? 'bg-blue-600 text-white font-semibold shadow-sm' : 'text-blue-100 hover:bg-blue-800' }}">
+            <span>{{ __('ui.nav.global_map') }}</span>
+        </a>
+
         <a href="{{ route('exceptions.index') }}" class="flex items-center gap-2.5 px-3 py-2 rounded-lg {{ request()->routeIs('exceptions.*') ? 'bg-blue-600 text-white font-semibold shadow-sm' : 'text-blue-100 hover:bg-blue-800' }}">
             <span>{{ __('ui.nav.exceptions') }}</span>
         </a>
