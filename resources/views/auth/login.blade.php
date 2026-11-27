@@ -1,0 +1,57 @@
+@extends('layouts.guest')
+
+@section('title', 'Sign In')
+
+@section('content')
+<h2 class="text-xl font-bold text-slate-900 mb-1">Sign in to CargoTrace</h2>
+<p class="text-sm text-slate-500 mb-6">Enter your credentials to access shipment operations and tracking.</p>
+
+<form method="POST" action="{{ route('login.submit') }}" class="space-y-4">
+    @csrf
+    <div>
+        <label for="email" class="block text-sm font-medium text-slate-700 mb-1">Email Address</label>
+        <input id="email" name="email" type="email" value="{{ old('email') }}" required autofocus
+               class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500">
+    </div>
+
+    <div>
+        <label for="password" class="block text-sm font-medium text-slate-700 mb-1">Password</label>
+        <input id="password" name="password" type="password" required
+               class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500">
+    </div>
+
+    <div class="flex items-center justify-between text-sm">
+        <label class="inline-flex items-center gap-2 text-slate-600">
+            <input type="checkbox" name="remember" class="rounded border-slate-300 text-sky-600">
+            <span>Remember me</span>
+        </label>
+        <a href="{{ route('register') }}" class="text-sky-600 hover:text-sky-700 font-medium">Create customer account</a>
+    </div>
+
+    <button type="submit" class="w-full py-2.5 px-4 rounded-lg bg-sky-600 hover:bg-sky-700 text-white font-semibold text-sm transition">
+        Sign In
+    </button>
+</form>
+
+<div class="mt-6 pt-5 border-t border-slate-200">
+    <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">Demo Accounts (Quick Fill)</p>
+    <div class="grid grid-cols-3 gap-2">
+        <button type="button" onclick="fillDemo('admin@cargotrace.local', 'Admin@12345')" class="px-2 py-1.5 text-xs rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium">
+            Admin
+        </button>
+        <button type="button" onclick="fillDemo('operator@cargotrace.local', 'Operator@12345')" class="px-2 py-1.5 text-xs rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium">
+            Operator
+        </button>
+        <button type="button" onclick="fillDemo('customer1@cargotrace.local', 'Customer@12345')" class="px-2 py-1.5 text-xs rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium">
+            Customer
+        </button>
+    </div>
+</div>
+
+<script>
+function fillDemo(email, password) {
+    document.getElementById('email').value = email;
+    document.getElementById('password').value = password;
+}
+</script>
+@endsection

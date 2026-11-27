@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <title>@yield('title', 'Dashboard') - CargoTrace</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+    <script src="{{ asset('js/cargotrace.js') }}" defer></script>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex">
+@php
+    $currentUser = auth()->user();
+    $unreadNotificationsCount = \App\Models\Notification::where('user_id', $currentUser->id)
+        ->where('is_read', false)
+        ->count();
+@endphp
+
+<!-- Sidebar -->
+<aside id="sidebar" class="fixed inset-y-0 left-0 z-40 w-64 bg-slate-900 text-slate-200 transform -translate-x-full lg:translate-x-0 lg:static lg:inset-0 transition-transform duration-200 flex flex-col">
+    <div class="h-16 flex items-center justify-between px-5 border-b border-slate-800">
+        <a href="{{ route('dashboard') }}" class="flex items-center gap-2.5 font-bold text-lg text-white">
+            <span class="w-2.5 h-2.5 rounded-full bg-sky-400"></span>
+            <span>CargoTrace</span>
+        </a>
+        <button type="button" onclick="document.getElementById('sidebar').classList.add('-translate-x-full')" class="lg:hidden text-slate-400 hover:text-white">&times;</button>
+    </div>
+
+    <div class="px-4 py-3 border-b border-slate-800 bg-slate-950/40">
+        <div class="text-xs font-semibold uppercase tracking-wider text-slate-400">Signed in as</div>
+        <div class="text-sm font-semibold text-white truncate">{{ $currentUser->name }}</div>
+        <span class="inline-block mt-1 px-2 py-0.5 text-[11px] font-semibold rounded bg-sky-900/70 text-sky-200 uppercase">
+            {{ $currentUser->role }}
+        </span>
+    </div>
+
+    <nav class="flex-1 overflow-y-auto px-3 py-4 space-y-1 text-sm">
+        <a href="{{ route('dashboard') }}" class="flex items-center gap-2.5 px-3 py-2 rounded-lg {{ request()->routeIs('dashboard') ? 'bg-sky-600 text-white font-semibold' : 'text-slate-300 hover:bg-slate-800' }}">
+            <span>Dashboard</span>
+        </a>
+
+        <a href="{{ route('shipments.index') }}" class="flex items-center gap-2.5 px-3 py-2 rounded-lg {{ request()->routeIs('shipments.*') ? 'bg-sky-600 text-white font-semibold' : 'text-slate-300 hover:bg-slate-800' }}">
+            <span>{{ $currentUser->isCustomer() ? 'My Shipments' : 'Shipments' }}</span>
+        </a>
+
+        <a href="{{ route('exceptions.index') }}" class="flex items-center gap-2.5 px-3 py-2 rounded-lg {{ request()->routeIs('exceptions.*') ? 'bg-sky-600 text-white font-semibold' : 'text-slate-300 hover:bg-slate-800' }}">
+            <span>Exceptions</span>
+        </a>
+
+        <a href="{{ route('notifications.index') }}" class="flex items-center justify-between px-3 py-2 rounded-lg {{ request()->routeIs('notifications.*') ? 'bg-sky-600 text-white font-semibold' : 'text-slate-300 hover:bg-slate-800' }}">
+            <span>Notifications</span>
+            @if ($unreadNotificationsCount > 0)
+                <span class="px-2 py-0.5 text-xs font-bold rounded-full bg-rose-500 text-white">{{ $unreadNotificationsCount }}</span>
+            @endif
+        </a>
+
+        @if ($currentUser->isAdmin())
+            <div class="pt-4 pb-1 px-3 text-[11px] font-semibold uppercase tracking-wider text-slate-500">Administration</div>
+            <a href="{{ route('carriers.index') }}" class="flex items-center gap-2.5 px-3 py-2 rounded-lg {{ request()->routeIs('carriers.*') ? 'bg-sky-600 text-white font-semibold' : 'text-slate-300 hover:bg-slate-800' }}">
+                <span>Carriers</span>
+            </a>
+            <a href="{{ route('locations.index') }}" class="flex items-center gap-2.5 px-3 py-2 rounded-lg {{ request()->routeIs('locations.*') ? 'bg-sky-600 text-white font-semibold' : 'text-slate-300 hover:bg-slate-800' }}">
+                <span>Locations</span>
+            </a>
+            <a href="{{ route('admin.users.index') }}" class="flex items-center gap-2.5 px-3 py-2 rounded-lg {{ request()->routeIs('admin.users.*') ? 'bg-sky-600 text-white font-semibold' : 'text-slate-300 hover:bg-slate-800' }}">
+                <span>Users &amp; Thresholds</span>
+            </a>
+            <a href="{{ route('admin.audit-logs.index') }}" class="flex items-center gap-2.5 px-3 py-2 rounded-lg {{ request()->routeIs('admin.audit-logs.*') ? 'bg-sky-600 text-white font-semibold' : 'text-slate-300 hover:bg-slate-800' }}">
+                <span>Audit Logs</span>
+            </a>
+        @endif
+    </nav>
+
+    <div class="p-3 border-t border-slate-800">
+        <form method="POST" action="{{ route('logout') }}">
+            @csrf
+            <button type="submit" class="w-full px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:bg-rose-600/20 hover:text-rose-200 text-left transition">
+                Sign Out
+            </button>
+        </form>
+    </div>
+</aside>
+
+<!-- Main content -->
+<div class="flex-1 flex flex-col min-w-0">
+    <header class="h-16 bg-white border-b border-slate-200 flex items-center justify-between px-4 sm:px-6 sticky top-0 z-30">
+        <div class="flex items-center gap-3">
+            <button type="button" onclick="document.getElementById('sidebar').classList.remove('-translate-x-full')" class="lg:hidden p-2 rounded-lg border border-slate-200 text-slate-600">
+                Menu
+            </button>
+            <h1 class="text-lg sm:text-xl font-bold text-slate-900 truncate">@yield('header', 'Dashboard')</h1>
+        </div>
+        <div class="flex items-center gap-3 text-sm">
+            @if ($currentUser->hasRole('admin', 'operator'))
+                <a href="{{ route('shipments.create') }}" class="inline-flex items-center px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white font-semibold text-xs sm:text-sm">
+                    + New Shipment
+                </a>
+            @endif
+            <a href="{{ route('notifications.index') }}" class="text-slate-600 hover:text-slate-900 text-xs sm:text-sm">
+                Alerts ({{ $unreadNotificationsCount }})
+            </a>
+        </div>
+    </header>
+
+    <main class="flex-1 p-4 sm:p-6 max-w-7xl w-full mx-auto space-y-6">
+        @if (session('success'))
+            <div class="rounded-xl bg-emerald-50 border border-emerald-200 px-4 py-3 text-sm text-emerald-800 flex justify-between items-center">
+                <span>{{ session('success') }}</span>
+            </div>
+        @endif
+
+        @if ($errors->any())
+            <div class="rounded-xl bg-rose-50 border border-rose-200 px-4 py-3 text-sm text-rose-800">
+                <ul class="list-disc list-inside space-y-0.5">
+                    @foreach ($errors->all() as $error)
+                        <li>{{ $error }}</li>
+                    @endforeach
+                </ul>
+            </div>
+        @endif
+
+        @yield('content')
+    </main>
+</div>
+
+@stack('scripts')
+</body>
+</html>
