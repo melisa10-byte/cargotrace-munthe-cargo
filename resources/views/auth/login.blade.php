@@ -3,7 +3,7 @@
 @section('title', 'Sign In')
 
 @section('content')
-<h2 class="text-xl font-bold text-slate-900 mb-1">Sign in to CargoTrace</h2>
+<h2 class="text-xl font-bold text-blue-950 mb-1">Sign in to Munthe Cargo</h2>
 <p class="text-sm text-slate-500 mb-6">Enter your credentials to access shipment operations and tracking.</p>
 
 <form method="POST" action="{{ route('login.submit') }}" class="space-y-4">
@@ -11,24 +11,24 @@
     <div>
         <label for="email" class="block text-sm font-medium text-slate-700 mb-1">Email Address</label>
         <input id="email" name="email" type="email" value="{{ old('email') }}" required autofocus
-               class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500">
+               class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
     </div>
 
     <div>
         <label for="password" class="block text-sm font-medium text-slate-700 mb-1">Password</label>
         <input id="password" name="password" type="password" required
-               class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500">
+               class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
     </div>
 
     <div class="flex items-center justify-between text-sm">
         <label class="inline-flex items-center gap-2 text-slate-600">
-            <input type="checkbox" name="remember" class="rounded border-slate-300 text-sky-600">
+            <input type="checkbox" name="remember" class="rounded border-slate-300 text-blue-600">
             <span>Remember me</span>
         </label>
-        <a href="{{ route('register') }}" class="text-sky-600 hover:text-sky-700 font-medium">Create customer account</a>
+        <a href="{{ route('register') }}" class="text-blue-600 hover:text-blue-700 font-medium">Create customer account</a>
     </div>
 
-    <button type="submit" class="w-full py-2.5 px-4 rounded-lg bg-sky-600 hover:bg-sky-700 text-white font-semibold text-sm transition">
+    <button type="submit" class="w-full py-2.5 px-4 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm transition">
         Sign In
     </button>
 </form>

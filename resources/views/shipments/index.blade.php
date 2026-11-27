@@ -88,7 +88,7 @@
         <div class="text-xs text-slate-500">Showing {{ $shipments->total() }} total shipments</div>
         <div class="flex gap-2">
             <a href="{{ route('shipments.index') }}" class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-50">Reset</a>
-            <button type="submit" class="px-4 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold">Apply Filters</button>
+            <button type="submit" class="px-4 py-1.5 rounded-lg bg-blue-700 hover:bg-blue-800 text-white text-xs font-semibold">Apply Filters</button>
         </div>
     </div>
 </form>
@@ -112,7 +112,7 @@
                 @forelse ($shipments as $shipment)
                     <tr class="hover:bg-slate-50">
                         <td class="px-4 py-3">
-                            <a href="{{ route('shipments.show', $shipment) }}" class="font-bold text-sky-700 hover:underline">{{ $shipment->shipment_number }}</a>
+                            <a href="{{ route('shipments.show', $shipment) }}" class="font-bold text-blue-700 hover:underline">{{ $shipment->shipment_number }}</a>
                             <div class="text-xs text-slate-500">Ref: {{ $shipment->reference_number ?: '-' }}</div>
                             <div class="text-xs text-slate-400">{{ $shipment->cargo_type }} ({{ $shipment->weight }} kg)</div>
                         </td>
@@ -143,7 +143,7 @@
                             @endif
                         </td>
                         <td class="px-4 py-3 text-right whitespace-nowrap text-xs space-x-2">
-                            <a href="{{ route('shipments.show', $shipment) }}" class="text-sky-600 hover:underline font-semibold">Detail</a>
+                            <a href="{{ route('shipments.show', $shipment) }}" class="text-blue-600 hover:underline font-semibold">Detail</a>
                             <a href="{{ route('shipments.timeline', $shipment) }}" class="text-indigo-600 hover:underline font-semibold">Timeline</a>
                             <a href="{{ route('shipments.map', $shipment) }}" class="text-emerald-600 hover:underline font-semibold">Map</a>
                             @if (auth()->user()->hasRole('admin', 'operator'))

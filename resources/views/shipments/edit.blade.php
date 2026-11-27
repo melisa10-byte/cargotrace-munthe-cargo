@@ -101,7 +101,7 @@
 
         <div class="flex items-center justify-between pt-4 border-t border-slate-200">
             <a href="{{ route('shipments.show', $shipment) }}" class="px-4 py-2 rounded-lg border border-slate-300 text-sm font-semibold text-slate-700">Back to Detail</a>
-            <button type="submit" class="px-5 py-2 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-sm font-semibold">Save Changes</button>
+            <button type="submit" class="px-5 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold">Save Changes</button>
         </div>
     </form>
 

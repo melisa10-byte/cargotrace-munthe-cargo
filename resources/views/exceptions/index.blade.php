@@ -33,7 +33,7 @@
             @endforeach
         </select>
     </div>
-    <button type="submit" class="px-4 py-1.5 rounded-lg bg-slate-900 text-white text-sm font-semibold">Filter</button>
+    <button type="submit" class="px-4 py-1.5 rounded-lg bg-blue-700 text-white text-sm font-semibold">Filter</button>
     <a href="{{ route('exceptions.index') }}" class="px-3 py-1.5 rounded-lg border border-slate-300 text-sm text-slate-700">Reset</a>
 </form>
 
@@ -77,7 +77,7 @@
             <div class="p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                 <div class="space-y-1.5">
                     <div class="flex flex-wrap items-center gap-2">
-                        <a href="{{ route('shipments.show', $ex->shipment) }}" class="font-bold text-sky-700 hover:underline">{{ $ex->shipment->shipment_number }}</a>
+                        <a href="{{ route('shipments.show', $ex->shipment) }}" class="font-bold text-blue-700 hover:underline">{{ $ex->shipment->shipment_number }}</a>
                         <span class="text-xs font-semibold text-rose-700">{{ $ex->exception_type }}</span>
                         <x-status-badge :value="$ex->severity" type="delay" />
                         <x-status-badge :value="$ex->status" type="exception_status" />
@@ -108,7 +108,7 @@
                             <option value="RESOLVED">RESOLVED</option>
                         </select>
                         <input type="text" name="resolution_notes" placeholder="Resolution notes" class="rounded-lg border border-slate-300 px-2.5 py-1.5">
-                        <button type="submit" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white font-semibold">Update</button>
+                        <button type="submit" class="px-3 py-1.5 rounded-lg bg-blue-700 text-white font-semibold">Update</button>
                     </form>
                 @endif
             </div>

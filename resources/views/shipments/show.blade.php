@@ -26,7 +26,7 @@
         <a href="{{ route('shipments.timeline', $shipment) }}" class="px-3 py-2 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50">Timeline View</a>
         <a href="{{ route('shipments.map', $shipment) }}" class="px-3 py-2 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50">Full Map View</a>
         @if (auth()->user()->hasRole('admin', 'operator'))
-            <a href="{{ route('shipments.edit', $shipment) }}" class="px-3 py-2 rounded-lg bg-slate-900 text-white hover:bg-slate-800">Edit Shipment</a>
+            <a href="{{ route('shipments.edit', $shipment) }}" class="px-3 py-2 rounded-lg bg-blue-700 text-white hover:bg-blue-800">Edit Shipment</a>
         @endif
     </div>
 </div>
@@ -95,7 +95,7 @@
     <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm space-y-3 flex flex-col">
         <div class="flex items-center justify-between">
             <h3 class="text-sm font-bold text-slate-900">Route Map</h3>
-            <a href="{{ route('shipments.map', $shipment) }}" class="text-xs font-semibold text-sky-600 hover:underline">Expand</a>
+            <a href="{{ route('shipments.map', $shipment) }}" class="text-xs font-semibold text-blue-600 hover:underline">Expand</a>
         </div>
         <div id="shipment-detail-map" class="w-full h-64 rounded-lg border border-slate-200 z-0"></div>
 
@@ -148,7 +148,7 @@
                     <input type="datetime-local" name="estimated_arrival" title="Optional updated ETA" class="rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs">
                 </div>
                 <input type="text" name="description" required placeholder="Event description (e.g. Departed Singapore Hub)" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs">
-                <button type="submit" class="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-semibold">Record Event</button>
+                <button type="submit" class="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold">Record Event</button>
             </form>
         @elseif ($shipment->isTerminal())
             <div class="rounded-lg bg-emerald-50 border border-emerald-200 px-3 py-2 text-xs text-emerald-800">
@@ -160,7 +160,7 @@
             @foreach ($shipment->trackingEvents as $event)
                 @php $isException = $event->event_type === 'EXCEPTION'; @endphp
                 <li class="ml-5">
-                    <span class="absolute -left-2 flex h-4 w-4 items-center justify-center rounded-full {{ $isException ? 'bg-rose-500' : 'bg-sky-600' }} ring-4 ring-white"></span>
+                    <span class="absolute -left-2 flex h-4 w-4 items-center justify-center rounded-full {{ $isException ? 'bg-rose-500' : 'bg-blue-600' }} ring-4 ring-white"></span>
                     <div class="rounded-lg border {{ $isException ? 'border-rose-200 bg-rose-50/50' : 'border-slate-200 bg-white' }} p-3 text-xs space-y-1">
                         <div class="flex items-center justify-between gap-2">
                             <span class="font-bold {{ $isException ? 'text-rose-700' : 'text-slate-900' }}">
@@ -245,7 +245,7 @@
                                 <option value="RESOLVED">RESOLVED</option>
                             </select>
                             <input type="text" name="resolution_notes" placeholder="Resolution notes..." class="flex-1 rounded border border-slate-300 px-2 py-1 text-xs">
-                            <button type="submit" class="px-2.5 py-1 rounded bg-slate-900 text-white font-semibold">Update</button>
+                            <button type="submit" class="px-2.5 py-1 rounded bg-blue-700 text-white font-semibold">Update</button>
                         </form>
                     @endif
                 </div>

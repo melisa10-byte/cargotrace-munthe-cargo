@@ -9,12 +9,12 @@
     <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm h-fit space-y-4">
         <h2 class="text-sm font-bold text-slate-900">Add New Location</h2>
 
-        <div class="rounded-lg bg-sky-50 border border-sky-200 p-3 space-y-2">
-            <label class="block text-xs font-semibold text-sky-900">Auto-Lookup Coordinates (Nominatim Geocoding API)</label>
+        <div class="rounded-lg bg-blue-50 border border-blue-200 p-3 space-y-2">
+            <label class="block text-xs font-semibold text-blue-900">Auto-Lookup Coordinates (Nominatim Geocoding API)</label>
             <div class="flex gap-2">
-                <input type="text" id="geocode-query" placeholder="e.g. Port of Tanjung Priok, Jakarta" class="flex-1 rounded-lg border border-sky-300 px-2.5 py-1.5 text-xs bg-white">
+                <input type="text" id="geocode-query" placeholder="e.g. Port of Tanjung Priok, Jakarta" class="flex-1 rounded-lg border border-blue-300 px-2.5 py-1.5 text-xs bg-white">
                 <button type="button" onclick="CargoTrace.geocodeLookup('geocode-query', 'loc-lat', 'loc-lon', 'geocode-status')"
-                        class="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-semibold">
+                        class="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold">
                     Lookup
                 </button>
             </div>
@@ -61,7 +61,7 @@
                     <input type="number" step="0.000001" id="loc-lon" name="longitude" placeholder="103.8220" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
                 </div>
             </div>
-            <button type="submit" class="w-full py-2 rounded-lg bg-sky-600 hover:bg-sky-700 text-white font-semibold">Create Location</button>
+            <button type="submit" class="w-full py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-semibold">Create Location</button>
         </form>
     </div>
 
@@ -71,7 +71,7 @@
             <h2 class="text-sm font-bold text-slate-900">Registered Locations ({{ $locations->total() }})</h2>
             <form method="GET" action="{{ route('locations.index') }}" class="flex gap-2">
                 <input type="text" name="search" value="{{ request('search') }}" placeholder="Search code, city, country..." class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs">
-                <button type="submit" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-semibold">Search</button>
+                <button type="submit" class="px-3 py-1.5 rounded-lg bg-blue-700 text-white text-xs font-semibold">Search</button>
             </form>
         </div>
         <div class="divide-y divide-slate-100">
@@ -89,7 +89,7 @@
                                 <option value="{{ $type }}" @selected($loc->type === $type)>{{ $type }}</option>
                             @endforeach
                         </select>
-                        <button type="submit" class="px-2.5 py-1.5 rounded bg-slate-900 text-white font-semibold">Save</button>
+                        <button type="submit" class="px-2.5 py-1.5 rounded bg-blue-700 text-white font-semibold">Save</button>
                         <div class="sm:col-span-5 flex gap-2 items-center text-[11px] text-slate-500">
                             <span>Lat:</span>
                             <input type="number" step="0.000001" name="latitude" value="{{ $loc->latitude }}" class="w-28 rounded border border-slate-200 px-2 py-1">

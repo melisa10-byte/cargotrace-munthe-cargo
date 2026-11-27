@@ -45,12 +45,12 @@
                class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500">
     </div>
 
-    <button type="submit" class="w-full py-2.5 px-4 rounded-lg bg-sky-600 hover:bg-sky-700 text-white font-semibold text-sm transition">
+    <button type="submit" class="w-full py-2.5 px-4 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm transition">
         Create Account
     </button>
 </form>
 
 <p class="mt-4 text-center text-sm text-slate-600">
-    Already registered? <a href="{{ route('login') }}" class="text-sky-600 hover:text-sky-700 font-medium">Sign in</a>
+    Already registered? <a href="{{ route('login') }}" class="text-blue-600 hover:text-blue-700 font-medium">Sign in</a>
 </p>
 @endsection

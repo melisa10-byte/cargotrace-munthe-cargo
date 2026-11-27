@@ -27,7 +27,7 @@
             @endforeach
         </select>
     </div>
-    <button type="submit" class="px-4 py-1.5 rounded-lg bg-slate-900 text-white text-sm font-semibold">Filter</button>
+    <button type="submit" class="px-4 py-1.5 rounded-lg bg-blue-700 text-white text-sm font-semibold">Filter</button>
     <a href="{{ route('admin.audit-logs.index') }}" class="px-3 py-1.5 rounded-lg border border-slate-300 text-sm text-slate-700">Reset</a>
 </form>
 
