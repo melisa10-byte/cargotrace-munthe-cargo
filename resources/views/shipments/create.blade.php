@@ -134,14 +134,17 @@
     </form>
 </div>
 
+@php
+    $itemPlaceholders = [
+        'name' => __('ui.shipments.item_name'),
+        'sku' => __('ui.shipments.sku'),
+        'qty' => __('ui.shipments.qty'),
+        'weight' => __('ui.shipments.weight_kg'),
+    ];
+@endphp
 <script>
 let itemIndex = 1;
-const itemPh = @json([
-    'name' => __('ui.shipments.item_name'),
-    'sku' => __('ui.shipments.sku'),
-    'qty' => __('ui.shipments.qty'),
-    'weight' => __('ui.shipments.weight_kg'),
-]);
+const itemPh = @json($itemPlaceholders);
 function addShipmentItemRow() {
     const container = document.getElementById('items-container');
     const row = document.createElement('div');
