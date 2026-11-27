@@ -1,0 +1,239 @@
+{
+  "info": {
+    "name": "CargoTrace REST API",
+    "description": "Postman Collection for CargoTrace Global Shipment Visibility & Tracking Platform",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://127.0.0.1:8000/api" },
+    { "key": "token", "value": "" },
+    { "key": "shipment_id", "value": "1" },
+    { "key": "exception_id", "value": "1" }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register Customer",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/register",
+            "body": {
+              "mode": "raw",
+              "options": { "raw": { "language": "json" } },
+              "raw": "{\n  \"name\": \"API Customer\",\n  \"email\": \"apicust@cargotrace.local\",\n  \"password\": \"Password@123\",\n  \"password_confirmation\": \"Password@123\",\n  \"company_name\": \"Demo Logistics Client\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Login (Operator)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/login",
+            "body": {
+              "mode": "raw",
+              "options": { "raw": { "language": "json" } },
+              "raw": "{\n  \"email\": \"operator@cargotrace.local\",\n  \"password\": \"Operator@12345\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Get Authenticated User",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/user"
+          }
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/logout"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Shipments & Tracking",
+      "item": [
+        {
+          "name": "List Shipments (with filters)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/shipments?status=IN_TRANSIT&per_page=10"
+          }
+        },
+        {
+          "name": "Create Shipment",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/shipments",
+            "body": {
+              "mode": "raw",
+              "options": { "raw": { "language": "json" } },
+              "raw": "{\n  \"reference_number\": \"PO-API-2026\",\n  \"customer_id\": 3,\n  \"carrier_id\": 1,\n  \"origin_location_id\": 1,\n  \"destination_location_id\": 3,\n  \"cargo_type\": \"Industrial Machinery\",\n  \"weight\": 5400,\n  \"volume\": 14.5,\n  \"expected_departure\": \"2026-11-28 08:00:00\",\n  \"expected_arrival\": \"2026-12-10 18:00:00\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Get Shipment Detail",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/shipments/{{shipment_id}}"
+          }
+        },
+        {
+          "name": "Update Shipment",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/shipments/{{shipment_id}}",
+            "body": {
+              "mode": "raw",
+              "options": { "raw": { "language": "json" } },
+              "raw": "{\n  \"estimated_arrival\": \"2026-12-11 10:00:00\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete Shipment",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/shipments/{{shipment_id}}"
+          }
+        },
+        {
+          "name": "Get Shipment Tracking",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/shipments/{{shipment_id}}/tracking"
+          }
+        },
+        {
+          "name": "Add Tracking Event",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/shipments/{{shipment_id}}/tracking",
+            "body": {
+              "mode": "raw",
+              "options": { "raw": { "language": "json" } },
+              "raw": "{\n  \"status\": \"IN_TRANSIT\",\n  \"occurred_at\": \"2026-11-27 16:00:00\",\n  \"location_id\": 2,\n  \"description\": \"Cleared Singapore hub and departed on mainline vessel.\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Exceptions, Carriers, Locations & External",
+      "item": [
+        {
+          "name": "List Shipment Exceptions",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/shipments/{{shipment_id}}/exceptions"
+          }
+        },
+        {
+          "name": "Report Exception",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/shipments/{{shipment_id}}/exceptions",
+            "body": {
+              "mode": "raw",
+              "options": { "raw": { "language": "json" } },
+              "raw": "{\n  \"exception_type\": \"PORT_CONGESTION\",\n  \"severity\": \"MEDIUM\",\n  \"title\": \"Berth Congestion Delay\",\n  \"description\": \"Vessel berthing delayed due to terminal backlog.\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Update Exception Status",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/exceptions/{{exception_id}}",
+            "body": {
+              "mode": "raw",
+              "options": { "raw": { "language": "json" } },
+              "raw": "{\n  \"status\": \"RESOLVED\",\n  \"resolution_notes\": \"Vessel berthed and container discharged.\"\n}"
+            }
+          }
+        },
+        {
+          "name": "List Carriers",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/carriers"
+          }
+        },
+        {
+          "name": "Create Carrier (Admin)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/carriers",
+            "body": {
+              "mode": "raw",
+              "options": { "raw": { "language": "json" } },
+              "raw": "{\n  \"name\": \"Hapag-Lloyd\",\n  \"code\": \"HLCU\",\n  \"service_type\": \"SEA\",\n  \"contact_email\": \"ops@hlcu-demo.local\"\n}"
+            }
+          }
+        },
+        {
+          "name": "List Locations",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/locations"
+          }
+        },
+        {
+          "name": "Create Location (Admin)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/locations",
+            "body": {
+              "mode": "raw",
+              "options": { "raw": { "language": "json" } },
+              "raw": "{\n  \"name\": \"Port of Busan\",\n  \"code\": \"KRPUS\",\n  \"city\": \"Busan\",\n  \"country\": \"South Korea\",\n  \"type\": \"PORT\",\n  \"latitude\": 35.1028,\n  \"longitude\": 129.0403\n}"
+            }
+          }
+        },
+        {
+          "name": "Geocode Location",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/external/geocode?q=Port+of+Rotterdam"
+          }
+        },
+        {
+          "name": "Get Weather Visibility",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/external/weather?lat=1.2644&lon=103.8220"
+          }
+        }
+      ]
+    }
+  ]
+}

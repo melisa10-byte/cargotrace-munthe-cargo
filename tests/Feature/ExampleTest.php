@@ -2,18 +2,37 @@
 
 namespace Tests\Feature;
 
-// use Illuminate\Foundation\Testing\RefreshDatabase;
+use Database\Seeders\CargoTraceSeeder;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 class ExampleTest extends TestCase
 {
-    /**
-     * A basic test example.
-     */
-    public function test_the_application_returns_a_successful_response(): void
-    {
-        $response = $this->get('/');
+    use RefreshDatabase;
 
-        $response->assertStatus(200);
+    public function test_web_pages_render_for_authenticated_roles(): void
+    {
+        $this->seed(CargoTraceSeeder::class);
+
+        $this->get('/')->assertRedirect('/login');
+        $this->get('/login')->assertStatus(200);
+        $this->get('/register')->assertStatus(200);
+
+        $admin = \App\Models\User::where('email', 'admin@cargotrace.local')->firstOrFail();
+        $shipment = \App\Models\Shipment::firstOrFail();
+
+        $this->actingAs($admin)->get('/dashboard')->assertStatus(200)->assertSee('href="' . route('shipments.index') . '"', false);
+        $this->actingAs($admin)->get('/shipments')->assertStatus(200);
+        $this->actingAs($admin)->get('/shipments/create')->assertStatus(200);
+        $this->actingAs($admin)->get("/shipments/{$shipment->id}")->assertStatus(200);
+        $this->actingAs($admin)->get("/shipments/{$shipment->id}/edit")->assertStatus(200);
+        $this->actingAs($admin)->get("/shipments/{$shipment->id}/timeline")->assertStatus(200);
+        $this->actingAs($admin)->get("/shipments/{$shipment->id}/map")->assertStatus(200);
+        $this->actingAs($admin)->get('/carriers')->assertStatus(200);
+        $this->actingAs($admin)->get('/locations')->assertStatus(200);
+        $this->actingAs($admin)->get('/exceptions')->assertStatus(200);
+        $this->actingAs($admin)->get('/notifications')->assertStatus(200);
+        $this->actingAs($admin)->get('/admin/users')->assertStatus(200);
+        $this->actingAs($admin)->get('/admin/audit-logs')->assertStatus(200);
     }
 }
