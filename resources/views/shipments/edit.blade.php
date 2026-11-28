@@ -101,7 +101,7 @@
 
         <div class="flex items-center justify-between pt-4 border-t border-slate-200">
             <a href="{{ route('shipments.show', $shipment) }}" class="px-4 py-2 rounded-lg border border-slate-300 text-sm font-semibold text-slate-700">{{ __('ui.shipments.back_to_detail') }}</a>
-            <button type="submit" class="px-5 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold">{{ __('ui.common.save_changes') }}</button>
+            <button type="submit" class="px-5 py-2 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-sm font-semibold">{{ __('ui.common.save_changes') }}</button>
         </div>
     </form>
 

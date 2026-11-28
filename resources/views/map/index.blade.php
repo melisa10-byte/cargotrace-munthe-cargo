@@ -29,10 +29,10 @@
                 <option value="0" @selected(($filters['delayed'] ?? '') === '0')>{{ __('ui.shipments.on_time_only') }}</option>
             </select>
         </div>
-        <button type="submit" class="px-4 py-1.5 rounded-lg bg-blue-700 hover:bg-blue-800 text-white text-sm font-semibold">{{ __('ui.common.filter') }}</button>
+        <button type="submit" class="px-4 py-1.5 rounded-lg bg-teal-700 hover:bg-teal-800 text-white text-sm font-semibold">{{ __('ui.common.filter') }}</button>
         <a href="{{ route('map.index') }}" class="px-3 py-1.5 rounded-lg border border-slate-300 text-sm text-slate-700">{{ __('ui.common.reset') }}</a>
     </div>
-    <button type="button" onclick="CargoTrace.resetWorldMapView()" class="px-3 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 border border-blue-200 text-xs font-semibold text-blue-800">
+    <button type="button" onclick="CargoTrace.resetWorldMapView()" class="px-3 py-1.5 rounded-lg bg-teal-50 hover:bg-teal-100 border border-teal-200 text-xs font-semibold text-teal-800">
         {{ __('ui.shipments.show_all_world') }}
     </button>
 </form>
@@ -42,7 +42,7 @@
     <div class="flex flex-wrap items-center justify-between gap-2">
         <p class="text-xs text-slate-600">{{ __('ui.shipments.world_map_subtitle') }}</p>
         <div class="flex flex-wrap items-center gap-3 text-xs text-slate-600">
-            <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded-full bg-blue-600 inline-block"></span> {{ __('ui.dashboard.in_transit') }}</span>
+            <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded-full bg-teal-600 inline-block"></span> {{ __('ui.dashboard.in_transit') }}</span>
             <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded-full bg-amber-600 inline-block"></span> {{ __('ui.dashboard.delayed') }}</span>
             <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded-full bg-red-600 inline-block"></span> {{ __('ui.shipments.legend_exception') }}</span>
             <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded-full bg-green-600 inline-block"></span> {{ __('ui.dashboard.delivered') }}</span>
@@ -59,10 +59,10 @@
     </div>
     <div class="divide-y divide-slate-100">
         @forelse ($shipments as $shipment)
-            <div class="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-blue-50/40">
+            <div class="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-teal-50/40">
                 <div class="space-y-1">
                     <div class="flex flex-wrap items-center gap-2">
-                        <a href="{{ route('shipments.show', $shipment) }}" class="font-bold text-sm text-blue-700 hover:underline">{{ $shipment->shipment_number }}</a>
+                        <a href="{{ route('shipments.show', $shipment) }}" class="font-bold text-sm text-teal-700 hover:underline">{{ $shipment->shipment_number }}</a>
                         <x-status-badge :value="$shipment->current_status" type="status" />
                         @if ($shipment->is_delayed)
                             <x-status-badge :value="$shipment->delay_severity . ' +' . $shipment->delay_hours . 'h'" type="delay" />
@@ -76,7 +76,7 @@
                     </div>
                 </div>
                 <div class="flex flex-wrap gap-2 text-xs font-semibold shrink-0">
-                    <button type="button" onclick="CargoTrace.focusWorldShipment({{ $shipment->id }})" class="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white">
+                    <button type="button" onclick="CargoTrace.focusWorldShipment({{ $shipment->id }})" class="px-3 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-700 text-white">
                         {{ __('ui.shipments.focus_route') }}
                     </button>
                     <a href="{{ route('shipments.show', $shipment) }}" class="px-3 py-1.5 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50">{{ __('ui.common.detail') }}</a>

@@ -9,7 +9,7 @@
         <h2 class="text-sm font-bold text-slate-900">{{ __('ui.notifications.your_alerts', ['total' => $notifications->total()]) }}</h2>
         <form method="POST" action="{{ route('notifications.read-all') }}">
             @csrf
-            <button type="submit" class="px-3 py-1.5 rounded-lg bg-blue-700 hover:bg-blue-800 text-white text-xs font-semibold">
+            <button type="submit" class="px-3 py-1.5 rounded-lg bg-teal-700 hover:bg-teal-800 text-white text-xs font-semibold">
                 {{ __('ui.notifications.mark_all_read') }}
             </button>
         </form>
@@ -17,11 +17,11 @@
 
     <div class="divide-y divide-slate-100">
         @forelse ($notifications as $notif)
-            <div class="p-4 flex items-start justify-between gap-4 {{ $notif->is_read ? 'bg-white' : 'bg-blue-50/50' }}">
+            <div class="p-4 flex items-start justify-between gap-4 {{ $notif->is_read ? 'bg-white' : 'bg-teal-50/50' }}">
                 <div class="space-y-1">
                     <div class="flex items-center gap-2">
                         @if (! $notif->is_read)
-                            <span class="w-2 h-2 rounded-full bg-blue-600"></span>
+                            <span class="w-2 h-2 rounded-full bg-teal-600"></span>
                         @endif
                         <span class="text-sm font-bold text-slate-900">{{ $notif->title }}</span>
                         <span class="text-[11px] px-2 py-0.5 rounded bg-slate-100 text-slate-600 font-semibold">{{ $notif->type }}</span>
@@ -30,7 +30,7 @@
                     <div class="text-[11px] text-slate-400">
                         {{ $notif->created_at?->diffForHumans() }}
                         @if ($notif->shipment)
-                            &bull; <a href="{{ route('shipments.show', $notif->shipment) }}" class="text-blue-600 hover:underline">{{ __('ui.notifications.view_shipment', ['number' => $notif->shipment->shipment_number]) }}</a>
+                            &bull; <a href="{{ route('shipments.show', $notif->shipment) }}" class="text-teal-600 hover:underline">{{ __('ui.notifications.view_shipment', ['number' => $notif->shipment->shipment_number]) }}</a>
                         @endif
                     </div>
                 </div>

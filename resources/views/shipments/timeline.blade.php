@@ -16,7 +16,7 @@
     </div>
     <div class="flex gap-2 text-xs font-semibold">
         <a href="{{ route('shipments.show', $shipment) }}" class="px-3 py-2 rounded-lg border border-slate-300 text-slate-700">{{ __('ui.shipments.shipment_detail') }}</a>
-        <a href="{{ route('shipments.map', $shipment) }}" class="px-3 py-2 rounded-lg bg-blue-600 text-white">{{ __('ui.shipments.route_map') }}</a>
+        <a href="{{ route('shipments.map', $shipment) }}" class="px-3 py-2 rounded-lg bg-teal-600 text-white">{{ __('ui.shipments.route_map') }}</a>
     </div>
 </div>
 
@@ -41,7 +41,7 @@
             <input type="number" step="0.000001" name="latitude" placeholder="{{ __('ui.shipments.lat_opt') }}" class="rounded-lg border border-slate-300 px-3 py-2 text-sm">
             <input type="number" step="0.000001" name="longitude" placeholder="{{ __('ui.shipments.lon_opt') }}" class="rounded-lg border border-slate-300 px-3 py-2 text-sm">
             <input type="text" name="description" required placeholder="{{ __('ui.shipments.event_desc_placeholder') }}" class="md:col-span-2 rounded-lg border border-slate-300 px-3 py-2 text-sm">
-            <button type="submit" class="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold">{{ __('ui.shipments.record_event') }}</button>
+            <button type="submit" class="px-4 py-2 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-sm font-semibold">{{ __('ui.shipments.record_event') }}</button>
         </form>
     </div>
 @endif
@@ -52,7 +52,7 @@
         @forelse ($shipment->trackingEvents as $event)
             @php $isException = $event->event_type === 'EXCEPTION'; @endphp
             <li class="ml-6">
-                <span class="absolute -left-2.5 flex h-5 w-5 items-center justify-center rounded-full {{ $isException ? 'bg-rose-600' : 'bg-blue-600' }} ring-4 ring-white text-[10px] font-bold text-white">
+                <span class="absolute -left-2.5 flex h-5 w-5 items-center justify-center rounded-full {{ $isException ? 'bg-rose-600' : 'bg-teal-600' }} ring-4 ring-white text-[10px] font-bold text-white">
                     {{ $isException ? '!' : '✓' }}
                 </span>
                 <div class="rounded-xl border {{ $isException ? 'border-rose-200 bg-rose-50/40' : 'border-slate-200 bg-slate-50/40' }} p-4 space-y-1.5">
