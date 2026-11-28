@@ -28,7 +28,7 @@ class CargoTraceSeeder extends Seeder
         $admin = User::updateOrCreate(
             ['email' => 'admin@cargotrace.local'],
             [
-                'name' => 'Aulia Rahman (Admin)',
+                'name' => 'Melisa Novianti',
                 'role' => User::ROLE_ADMIN,
                 'phone' => '+62-21-5550101',
                 'company_name' => 'CargoTrace HQ',
