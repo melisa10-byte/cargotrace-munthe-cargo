@@ -8,8 +8,7 @@
 ## Summary
 
 - **Total Tests**: 13 passed (0 failed, 0 skipped)
-- **Total Assertions**: 111 assertions
-- **Duration**: 1.59s
+- **Total Assertions**: 130 assertions
 
 ## Verified Test Cases
 
@@ -21,7 +20,7 @@
 - `user can login with valid credentials and fails with invalid credentials` — PASS (verifies both web session and Sanctum API login/rejection)
 - `api register assigns customer role and blocks privileged actions` — PASS (verifies server-enforced `customer` role and `403` on carrier/shipment creation)
 - `operator cannot access admin only routes` — PASS (verifies `403` on `/admin/users`, `/admin/audit-logs`, `/carriers`, `/locations`, and `POST /api/carriers`)
-- `customer can only view own shipments on web and api` — PASS (verifies owner `200` and non-owner `403` isolation)
+- `customer can only view own shipments on web and api` — PASS (verifies owner `200` and non-owner `403` isolation on shipments and `/map`)
 
 ### `Tests\Feature\ShipmentAndTrackingTest`
 - `operator can crud shipment via api and validation is enforced` — PASS (verifies `422` validation errors and full CRUD `201`/`200`)
@@ -34,4 +33,4 @@
 - `external geocoding and weather apis handle errors timeouts and empty data` — PASS (graceful `success: false` fallback on empty geocoding array and HTTP 500 weather response)
 
 ### `Tests\Feature\ExampleTest`
-- `web pages render for authenticated roles` — PASS (verifies guest `/` redirect, `/login`, `/register`, `/dashboard`, `/shipments`, `/shipments/create`, `/shipments/{id}`, `/shipments/{id}/edit`, `/shipments/{id}/timeline`, `/shipments/{id}/map`, `/carriers`, `/locations`, `/exceptions`, `/notifications`, `/admin/users`, and `/admin/audit-logs` all render `200 OK`)
+- `web pages render for authenticated roles` — PASS (verifies guest `/` redirect, `/login`, `/register`, `/dashboard` with `#hamburger-btn`, `/shipments`, `/shipments/create`, `/shipments/{id}`, `/shipments/{id}/edit`, `/shipments/{id}/timeline`, `/shipments/{id}/map`, `/map`, `/carriers`, `/locations`, `/exceptions`, `/notifications`, `/admin/users`, `/admin/audit-logs`, and `/lang/id` + `/lang/en` bilingual switching all work as expected)

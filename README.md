@@ -1,6 +1,6 @@
-# CargoTrace – Global Shipment Visibility & Tracking Platform
+# Munthe Cargo (CargoTrace) – Global Shipment Visibility & Tracking Platform
 
-CargoTrace is a full-stack logistics management and shipment visibility web application built with **Laravel 12**, **MySQL 8 / MariaDB**, **Blade Templates**, **Tailwind CSS**, **Vanilla JavaScript (Fetch API)**, **Leaflet.js + OpenStreetMap**, **Chart.js**, and **Laravel Sanctum**.
+**Munthe Cargo** (built for the *CargoTrace – Global Shipment Visibility & Tracking Platform* brief) is a full-stack logistics management and shipment visibility web application built with **Laravel 12**, **MySQL 8 / MariaDB**, **Blade Templates**, **Tailwind CSS**, **Vanilla JavaScript (Fetch API)**, **Leaflet.js + OpenStreetMap**, **Chart.js**, and **Laravel Sanctum**.
 
 It enables logistics companies and their customers to manage shipments, enforce deterministic shipment lifecycle transitions, track chronological milestones on an interactive route map, detect delays using configurable rules, manage operational exceptions, and monitor KPIs on a real-time database-backed dashboard.
 
@@ -36,9 +36,12 @@ It enables logistics companies and their customers to manage shipments, enforce 
 - **Append-Only Tracking Timeline**: Preserves full chronological history, validates event timestamps, distinguishes normal updates from exception markers, and derives current location from the latest valid event.
 - **Configurable ETA & Delay Rules**: Compares `estimated_arrival` vs `expected_arrival` (`0–6h`: `LOW`, `>6–24h`: `MEDIUM`, `>24h`: `HIGH`) with administrator-configurable thresholds and transparent reason output.
 - **Exception Management**: Supports `CUSTOMS_HOLD`, `WEATHER_DELAY`, `PORT_CONGESTION`, `DAMAGED`, `MISROUTED`, and `DOCUMENTATION_ISSUE` with `OPEN → INVESTIGATING → RESOLVED` transitions and detection/resolution timestamps.
-- **Interactive Route Map & External APIs**:
-  - Leaflet.js + OpenStreetMap route map with Origin, Destination, and Tracking Event markers + popups.
+- **Interactive Global & Route Maps + External APIs**:
+  - **Global World Map (`/map`)**: Interactive world-wide shipment visibility map plotting all authorized shipment routes, current locations, delays, and exceptions with quick route focusing.
+  - **Single-Shipment Route Map**: Leaflet.js + OpenStreetMap (with OpenFreeMap vector labels) showing Origin, Destination, and Tracking Event markers + popups.
   - **Geocoding API** (OpenStreetMap Nominatim) and **Weather API** (Open-Meteo / optional OpenWeatherMap) via Laravel HTTP Client with timeout, error, and empty-response handling.
+- **Bilingual UI & Map (`EN | ID`)**: Instant switching between **English** and **Indonesian** across all pages, ETA explanations, weather widgets, and map labels (`name:en` / `name:id`).
+- **Responsive Mobile Dashboard**: Fixed non-scrolling desktop sidebar, mobile hamburger drawer, and responsive card views for shipments and audit logs.
 - **Real-Time Database Dashboard**: Live KPI counts, delay/exception rates, and Chart.js visualizations.
 - **Notifications & Audit Logs**: In-app notifications for stakeholders and immutable audit log entries for critical actions.
 
@@ -59,7 +62,7 @@ Seeded by `CargoTraceSeeder` (`php artisan db:seed`):
 
 | Role | Email | Password | Permissions Summary |
 | :--- | :--- | :--- | :--- |
-| **Administrator** | `admin@cargotrace.local` | `Admin@12345` | Manage users & delay thresholds, carriers, locations, view all shipments, dashboard, audit logs |
+| **Administrator (Melisa Novianti)** | `admin@cargotrace.local` | `Admin@12345` | Manage users & delay thresholds, carriers, locations, view all shipments, dashboard, audit logs |
 | **Logistics Operator** | `operator@cargotrace.local` | `Operator@12345` | Create/edit/delete shipments, append tracking events, report & resolve exceptions |
 | **Customer 1** | `customer1@cargotrace.local` | `Customer@12345` | View own shipments, ETA, timeline, route map, notifications, and relevant exceptions |
 | **Customer 2** | `customer2@cargotrace.local` | `Customer@12345` | View own shipments only (isolated from Customer 1) |
