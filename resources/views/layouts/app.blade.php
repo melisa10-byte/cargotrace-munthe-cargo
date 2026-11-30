@@ -42,7 +42,7 @@
 <!-- Fixed Non-Scrolling Sidebar (Desktop) & Slide-Over Hamburger Drawer (Mobile) -->
 <aside id="sidebar"
        aria-label="Main Navigation"
-       class="fixed inset-y-0 left-0 z-50 w-72 lg:w-64 h-screen bg-gradient-to-b from-blue-950 via-blue-900 to-blue-950 text-blue-100 border-r border-blue-800/70 transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-out flex flex-col shadow-2xl">
+       class="fixed inset-y-0 left-0 z-50 w-72 lg:w-64 h-full h-[100dvh] max-h-screen bg-gradient-to-b from-blue-950 via-blue-900 to-blue-950 text-blue-100 border-r border-blue-800/70 transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-out flex flex-col shadow-2xl">
     <!-- Brand Header -->
     <div class="h-16 flex items-center justify-between px-4 border-b border-blue-800/70 shrink-0">
         <a href="{{ route('dashboard') }}" class="flex items-center gap-3">
@@ -66,18 +66,32 @@
         </button>
     </div>
 
-    <!-- User Profile Card -->
-    <div class="mx-3 mt-3 p-3 rounded-xl bg-blue-950/60 border border-blue-800/70 flex items-center gap-3 shrink-0">
-        <div class="w-9 h-9 rounded-full bg-gradient-to-br from-blue-400 to-blue-600 text-white font-bold text-sm flex items-center justify-center shrink-0 shadow">
-            {{ $userInitial }}
+    <!-- User Profile Card (With Mobile Quick Logout) -->
+    <div class="mx-3 mt-3 p-3 rounded-xl bg-blue-950/60 border border-blue-800/70 flex items-center justify-between gap-2 shrink-0">
+        <div class="flex items-center gap-3 min-w-0">
+            <div class="w-9 h-9 rounded-full bg-gradient-to-br from-blue-400 to-blue-600 text-white font-bold text-sm flex items-center justify-center shrink-0 shadow">
+                {{ $userInitial }}
+            </div>
+            <div class="min-w-0 flex-1">
+                <div class="text-[10px] font-semibold uppercase tracking-wider text-blue-300/80">{{ __('ui.nav.signed_in_as') }}</div>
+                <div class="text-sm font-semibold text-white truncate">{{ $currentUser->name }}</div>
+                <span class="inline-block mt-0.5 px-2 py-0.5 text-[10px] font-bold rounded-md bg-blue-500/20 border border-blue-400/30 text-blue-200 uppercase tracking-wide">
+                    {{ $currentUser->role }}
+                </span>
+            </div>
         </div>
-        <div class="min-w-0 flex-1">
-            <div class="text-[10px] font-semibold uppercase tracking-wider text-blue-300/80">{{ __('ui.nav.signed_in_as') }}</div>
-            <div class="text-sm font-semibold text-white truncate">{{ $currentUser->name }}</div>
-            <span class="inline-block mt-0.5 px-2 py-0.5 text-[10px] font-bold rounded-md bg-blue-500/20 border border-blue-400/30 text-blue-200 uppercase tracking-wide">
-                {{ $currentUser->role }}
-            </span>
-        </div>
+        <!-- Quick Sign Out in Profile Card (Visible on Mobile) -->
+        <form method="POST" action="{{ route('logout') }}" class="shrink-0 lg:hidden">
+            @csrf
+            <button type="submit"
+                    title="{{ __('ui.nav.sign_out') }}"
+                    class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-rose-600/30 hover:bg-rose-600 text-rose-200 hover:text-white border border-rose-500/40 text-xs font-semibold shadow-sm transition">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+                </svg>
+                <span>{{ __('ui.nav.sign_out') }}</span>
+            </button>
+        </form>
     </div>
 
     <!-- Mobile Quick Actions inside Hamburger Menu -->
@@ -172,14 +186,27 @@
                 <span class="truncate">{{ __('ui.nav.audit_logs') }}</span>
             </a>
         @endif
+
+        <!-- Sign Out inside Scrollable Nav (Especially for Mobile view) -->
+        <div class="pt-3 mt-3 border-t border-blue-800/60 lg:hidden">
+            <form method="POST" action="{{ route('logout') }}">
+                @csrf
+                <button type="submit" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold text-rose-200 bg-rose-600/20 border border-rose-500/30 hover:bg-rose-600/30 transition text-left">
+                    <svg class="w-4 h-4 shrink-0 text-rose-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+                    </svg>
+                    <span>{{ __('ui.nav.sign_out') }}</span>
+                </button>
+            </form>
+        </div>
     </nav>
 
-    <!-- Fixed Bottom Sign Out Footer -->
-    <div class="p-3 border-t border-blue-800/70 bg-blue-950/40 shrink-0">
+    <!-- Fixed Bottom Sign Out Footer (Always visible & padded for mobile safe areas) -->
+    <div class="p-3 pb-6 lg:pb-3 border-t border-blue-800/80 bg-blue-950/95 shrink-0 shadow-lg">
         <form method="POST" action="{{ route('logout') }}">
             @csrf
-            <button type="submit" class="w-full flex items-center gap-3 px-3 py-2.5 lg:py-2 rounded-xl text-sm font-medium text-blue-100/90 hover:bg-rose-500/20 hover:text-rose-200 text-left transition">
-                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <button type="submit" class="w-full flex items-center justify-center lg:justify-start gap-3 px-3 py-2.5 lg:py-2 rounded-xl text-sm font-semibold text-rose-200 lg:text-blue-100/90 bg-rose-600/25 lg:bg-transparent border border-rose-500/35 lg:border-transparent hover:bg-rose-600/40 hover:text-white text-left transition">
+                <svg class="w-4 h-4 shrink-0 text-rose-300 lg:text-blue-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
                 </svg>
                 <span>{{ __('ui.nav.sign_out') }}</span>
@@ -221,6 +248,19 @@
                 <span class="hidden sm:inline">{{ __('ui.nav.alerts') }}</span>
                 <span class="px-1.5 py-0.5 rounded-full {{ $unreadNotificationsCount > 0 ? 'bg-rose-500 text-white' : 'bg-blue-100 text-blue-800' }} text-[11px]">{{ $unreadNotificationsCount }}</span>
             </a>
+
+            <!-- Mobile Quick Logout in Top Header -->
+            <form method="POST" action="{{ route('logout') }}" class="inline-flex lg:hidden">
+                @csrf
+                <button type="submit"
+                        title="{{ __('ui.nav.sign_out') }}"
+                        class="p-1.5 rounded-lg border border-rose-200 bg-rose-50 text-rose-600 hover:bg-rose-100 transition"
+                        aria-label="{{ __('ui.nav.sign_out') }}">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+                    </svg>
+                </button>
+            </form>
         </div>
     </header>
 
