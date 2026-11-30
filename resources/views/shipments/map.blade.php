@@ -18,15 +18,15 @@
 </div>
 
 <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm space-y-4">
-    <div class="flex flex-wrap items-center gap-4 text-xs text-slate-600 bg-teal-50/70 border border-teal-100 rounded-lg px-3.5 py-2.5">
+    <div class="flex flex-wrap items-center gap-4 text-xs text-slate-600 bg-blue-50/70 border border-blue-100 rounded-lg px-3.5 py-2.5">
         <span class="font-semibold text-emerald-950">{{ __('ui.shipments.map_legend') }}:</span>
-        <span class="inline-flex items-center gap-1.5"><span class="w-5 h-5 rounded-full bg-teal-600 text-white text-[10px] font-bold inline-flex items-center justify-center">O</span> {{ __('ui.shipments.legend_origin') }}</span>
-        <span class="inline-flex items-center gap-1.5"><span class="w-5 h-5 rounded-full bg-teal-700 text-white text-[10px] font-bold inline-flex items-center justify-center">1</span> {{ __('ui.shipments.legend_checkpoint') }}</span>
+        <span class="inline-flex items-center gap-1.5"><span class="w-5 h-5 rounded-full bg-blue-600 text-white text-[10px] font-bold inline-flex items-center justify-center">O</span> {{ __('ui.shipments.legend_origin') }}</span>
+        <span class="inline-flex items-center gap-1.5"><span class="w-5 h-5 rounded-full bg-blue-700 text-white text-[10px] font-bold inline-flex items-center justify-center">1</span> {{ __('ui.shipments.legend_checkpoint') }}</span>
         <span class="inline-flex items-center gap-1.5"><span class="w-5 h-5 rounded-full bg-red-600 text-white text-[10px] font-bold inline-flex items-center justify-center">!</span> {{ __('ui.shipments.legend_exception') }}</span>
         <span class="inline-flex items-center gap-1.5"><span class="w-5 h-5 rounded-full bg-green-600 text-white text-[10px] font-bold inline-flex items-center justify-center">D</span> {{ __('ui.shipments.legend_dest') }}</span>
     </div>
 
-    <div id="shipment-full-map" class="w-full h-[480px] rounded-xl border border-slate-200 z-0"></div>
+    <div id="shipment-full-map" class="w-full h-[340px] sm:h-[480px] rounded-xl border border-slate-200 z-0"></div>
 
     <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2 border-t border-slate-100">
         @if ($shipment->origin->latitude && $shipment->origin->longitude)

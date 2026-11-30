@@ -11,24 +11,24 @@
     <div>
         <label for="email" class="block text-sm font-medium text-slate-700 mb-1">{{ __('ui.auth.email') }}</label>
         <input id="email" name="email" type="email" value="{{ old('email') }}" required autofocus
-               class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500">
+               class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
     </div>
 
     <div>
         <label for="password" class="block text-sm font-medium text-slate-700 mb-1">{{ __('ui.auth.password') }}</label>
         <input id="password" name="password" type="password" required
-               class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500">
+               class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
     </div>
 
     <div class="flex items-center justify-between text-sm">
         <label class="inline-flex items-center gap-2 text-slate-600">
-            <input type="checkbox" name="remember" class="rounded border-slate-300 text-teal-600">
+            <input type="checkbox" name="remember" class="rounded border-slate-300 text-blue-600">
             <span>{{ __('ui.auth.remember_me') }}</span>
         </label>
-        <a href="{{ route('register') }}" class="text-teal-600 hover:text-teal-700 font-medium">{{ __('ui.auth.create_customer_account') }}</a>
+        <a href="{{ route('register') }}" class="text-blue-600 hover:text-blue-700 font-medium">{{ __('ui.auth.create_customer_account') }}</a>
     </div>
 
-    <button type="submit" class="w-full py-2.5 px-4 rounded-lg bg-teal-600 hover:bg-teal-700 text-white font-semibold text-sm transition">
+    <button type="submit" class="w-full py-2.5 px-4 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm transition">
         {{ __('ui.auth.sign_in_btn') }}
     </button>
 </form>

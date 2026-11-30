@@ -22,20 +22,20 @@
         </p>
     </div>
 
-    <div class="flex flex-wrap gap-2 text-xs font-semibold">
+    <div class="flex flex-wrap gap-2 text-xs font-semibold w-full sm:w-auto">
         <a href="{{ route('shipments.timeline', $shipment) }}" class="px-3 py-2 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50">{{ __('ui.shipments.timeline_view') }}</a>
         <a href="{{ route('shipments.map', $shipment) }}" class="px-3 py-2 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50">{{ __('ui.shipments.full_map_view') }}</a>
         @if (auth()->user()->hasRole('admin', 'operator'))
-            <a href="{{ route('shipments.edit', $shipment) }}" class="px-3 py-2 rounded-lg bg-teal-700 text-white hover:bg-teal-800">{{ __('ui.shipments.edit_shipment') }}</a>
+            <a href="{{ route('shipments.edit', $shipment) }}" class="px-3 py-2 rounded-lg bg-blue-700 text-white hover:bg-blue-800">{{ __('ui.shipments.edit_shipment') }}</a>
         @endif
     </div>
 </div>
 
 <!-- Info Grid & Deterministic ETA Box -->
 <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-    <div class="lg:col-span-2 bg-white rounded-xl border border-slate-200 p-5 shadow-sm space-y-4">
+    <div class="lg:col-span-2 bg-white rounded-xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-4">
         <h3 class="text-sm font-bold text-slate-900 border-b border-slate-100 pb-2">{{ __('ui.shipments.specifications') }}</h3>
-        <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 text-sm">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 text-sm break-words">
             <div><span class="text-xs text-slate-500 block">{{ __('ui.shipments.reference_short') }}</span><strong>{{ $shipment->reference_number ?: '-' }}</strong></div>
             <div><span class="text-xs text-slate-500 block">{{ __('ui.shipments.customer') }}</span><strong>{{ $shipment->customer->name }}</strong></div>
             <div><span class="text-xs text-slate-500 block">{{ __('ui.shipments.carrier') }}</span><strong>{{ $shipment->carrier->name }} ({{ $shipment->carrier->service_type }})</strong></div>
@@ -95,7 +95,7 @@
     <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm space-y-3 flex flex-col">
         <div class="flex items-center justify-between">
             <h3 class="text-sm font-bold text-slate-900">{{ __('ui.shipments.route_map') }}</h3>
-            <a href="{{ route('shipments.map', $shipment) }}" class="text-xs font-semibold text-teal-600 hover:underline">{{ __('ui.shipments.expand') }}</a>
+            <a href="{{ route('shipments.map', $shipment) }}" class="text-xs font-semibold text-blue-600 hover:underline">{{ __('ui.shipments.expand') }}</a>
         </div>
         <div id="shipment-detail-map" class="w-full h-64 rounded-lg border border-slate-200 z-0"></div>
 
@@ -148,7 +148,7 @@
                     <input type="datetime-local" name="estimated_arrival" title="{{ __('ui.shipments.updated_eta_opt') }}" class="rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs">
                 </div>
                 <input type="text" name="description" required placeholder="{{ __('ui.shipments.event_desc_placeholder') }}" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs">
-                <button type="submit" class="px-3 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold">{{ __('ui.shipments.record_event') }}</button>
+                <button type="submit" class="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold">{{ __('ui.shipments.record_event') }}</button>
             </form>
         @elseif ($shipment->isTerminal())
             <div class="rounded-lg bg-emerald-50 border border-emerald-200 px-3 py-2 text-xs text-emerald-800">
@@ -160,7 +160,7 @@
             @foreach ($shipment->trackingEvents as $event)
                 @php $isException = $event->event_type === 'EXCEPTION'; @endphp
                 <li class="ml-5">
-                    <span class="absolute -left-2 flex h-4 w-4 items-center justify-center rounded-full {{ $isException ? 'bg-rose-500' : 'bg-teal-600' }} ring-4 ring-white"></span>
+                    <span class="absolute -left-2 flex h-4 w-4 items-center justify-center rounded-full {{ $isException ? 'bg-rose-500' : 'bg-blue-600' }} ring-4 ring-white"></span>
                     <div class="rounded-lg border {{ $isException ? 'border-rose-200 bg-rose-50/50' : 'border-slate-200 bg-white' }} p-3 text-xs space-y-1">
                         <div class="flex items-center justify-between gap-2">
                             <span class="font-bold {{ $isException ? 'text-rose-700' : 'text-slate-900' }}">
@@ -245,7 +245,7 @@
                                 <option value="RESOLVED">RESOLVED</option>
                             </select>
                             <input type="text" name="resolution_notes" placeholder="{{ __('ui.shipments.resolution_notes_ph') }}" class="flex-1 rounded border border-slate-300 px-2 py-1 text-xs">
-                            <button type="submit" class="px-2.5 py-1 rounded bg-teal-700 text-white font-semibold">{{ __('ui.common.update') }}</button>
+                            <button type="submit" class="px-2.5 py-1 rounded bg-blue-700 text-white font-semibold">{{ __('ui.common.update') }}</button>
                         </form>
                     @endif
                 </div>

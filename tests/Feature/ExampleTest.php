@@ -21,7 +21,10 @@ class ExampleTest extends TestCase
         $admin = \App\Models\User::where('email', 'admin@cargotrace.local')->firstOrFail();
         $shipment = \App\Models\Shipment::firstOrFail();
 
-        $this->actingAs($admin)->get('/dashboard')->assertStatus(200)->assertSee('href="' . route('shipments.index') . '"', false);
+        $this->actingAs($admin)->get('/dashboard')
+            ->assertStatus(200)
+            ->assertSee('href="' . route('shipments.index') . '"', false)
+            ->assertSee('id="hamburger-btn"', false);
         $this->actingAs($admin)->get('/shipments')->assertStatus(200);
         $this->actingAs($admin)->get('/map')->assertStatus(200)->assertSee('global-world-map');
         $this->actingAs($admin)->get('/shipments/create')->assertStatus(200);

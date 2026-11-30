@@ -150,6 +150,10 @@ window.CargoTrace = (() => {
             worldCopyJump: true,
         }).setView(center, zoom);
 
+        window.addEventListener('resize', () => {
+            setTimeout(() => map.invalidateSize(), 150);
+        });
+
         L.control.zoom({
             zoomInTitle: t('zoomIn', activeMapLocale),
             zoomOutTitle: t('zoomOut', activeMapLocale),
@@ -196,8 +200,8 @@ window.CargoTrace = (() => {
                 const renderButtons = () => {
                     div.innerHTML = `
                         <span class="text-slate-500 mr-1">${t('mapLangLabel', activeMapLocale)}</span>
-                        <button type="button" data-map-lang="en" class="px-1.5 py-0.5 rounded ${activeMapLocale === 'en' ? 'bg-teal-600 text-white' : 'text-slate-700 hover:bg-slate-100'}">EN</button>
-                        <button type="button" data-map-lang="id" class="px-1.5 py-0.5 rounded ${activeMapLocale === 'id' ? 'bg-teal-600 text-white' : 'text-slate-700 hover:bg-slate-100'}">ID</button>
+                        <button type="button" data-map-lang="en" class="px-1.5 py-0.5 rounded ${activeMapLocale === 'en' ? 'bg-blue-600 text-white' : 'text-slate-700 hover:bg-slate-100'}">EN</button>
+                        <button type="button" data-map-lang="id" class="px-1.5 py-0.5 rounded ${activeMapLocale === 'id' ? 'bg-blue-600 text-white' : 'text-slate-700 hover:bg-slate-100'}">ID</button>
                     `;
                     div.querySelectorAll('button[data-map-lang]').forEach((btn) => {
                         btn.addEventListener('click', () => {
@@ -251,7 +255,7 @@ window.CargoTrace = (() => {
             if (config.origin && config.origin.lat != null && config.origin.lng != null) {
                 const latLng = [Number(config.origin.lat), Number(config.origin.lng)];
                 points.push(latLng);
-                L.marker(latLng, { icon: makePin('#0d9488', t('originPin', locale)) })
+                L.marker(latLng, { icon: makePin('#2563eb', t('originPin', locale)) })
                     .addTo(markersLayer)
                     .bindPopup(
                         `<strong>${t('origin', locale)}:</strong> ${escapeHtml(config.origin.name)}<br>` +
@@ -295,9 +299,9 @@ window.CargoTrace = (() => {
 
             if (points.length >= 2) {
                 L.polyline(points, {
-                    color: '#0d9488',
+                    color: '#2563eb',
                     weight: 3,
-                    opacity: 0.8,
+                    opacity: 0.75,
                     dashArray: '6, 6',
                 }).addTo(markersLayer);
             }
@@ -371,7 +375,7 @@ window.CargoTrace = (() => {
 
                 const lineColor = s.open_exceptions_count > 0
                     ? '#dc2626'
-                    : (s.is_delayed ? '#d97706' : (s.current_status === 'DELIVERED' ? '#16a34a' : '#0d9488'));
+                    : (s.is_delayed ? '#d97706' : (s.current_status === 'DELIVERED' ? '#16a34a' : '#2563eb'));
 
                 if (routePoints.length >= 2) {
                     L.polyline(routePoints, {
@@ -446,8 +450,8 @@ window.CargoTrace = (() => {
             const res = await fetchJson(`/external/weather?lat=${encodeURIComponent(lat)}&lon=${encodeURIComponent(lon)}`);
             const w = res.data;
             target.innerHTML = `
-                <div class="rounded-lg bg-teal-50 border border-teal-200 p-3 text-xs text-slate-700 space-y-1">
-                    <div class="font-semibold text-teal-900">${t('weatherObs')} (${escapeHtml(res.provider)})</div>
+                <div class="rounded-lg bg-blue-50 border border-blue-200 p-3 text-xs text-slate-700 space-y-1">
+                    <div class="font-semibold text-blue-900">${t('weatherObs')} (${escapeHtml(res.provider)})</div>
                     <div>${t('condition')}: <strong>${escapeHtml(w.condition)}</strong> | ${t('temp')}: <strong>${w.temperature_c}&deg;C</strong> | ${t('wind')}: <strong>${w.wind_speed_kmh} ${t('windUnit')}</strong></div>
                     <div class="text-[11px] text-slate-500">${escapeHtml(res.disclaimer || '')}</div>
                 </div>

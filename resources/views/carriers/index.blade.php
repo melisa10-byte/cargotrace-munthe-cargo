@@ -40,7 +40,7 @@
                 <input type="checkbox" name="is_active" value="1" checked class="rounded border-slate-300">
                 <span>{{ __('ui.carriers.is_active') }}</span>
             </label>
-            <button type="submit" class="w-full py-2 rounded-lg bg-teal-600 hover:bg-teal-700 text-white font-semibold">{{ __('ui.carriers.create_btn') }}</button>
+            <button type="submit" class="w-full py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-semibold">{{ __('ui.carriers.create_btn') }}</button>
         </form>
     </div>
 
@@ -50,7 +50,7 @@
             <h2 class="text-sm font-bold text-slate-900">{{ __('ui.carriers.registered', ['total' => $carriers->total()]) }}</h2>
             <form method="GET" action="{{ route('carriers.index') }}" class="flex gap-2">
                 <input type="text" name="search" value="{{ request('search') }}" placeholder="{{ __('ui.carriers.search_ph') }}" class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs">
-                <button type="submit" class="px-3 py-1.5 rounded-lg bg-teal-700 text-white text-xs font-semibold">{{ __('ui.common.search') }}</button>
+                <button type="submit" class="px-3 py-1.5 rounded-lg bg-blue-700 text-white text-xs font-semibold">{{ __('ui.common.search') }}</button>
             </form>
         </div>
         <div class="divide-y divide-slate-100">
@@ -71,7 +71,7 @@
                             <span>{{ __('ui.common.active') }} ({{ $carrier->shipments_count }})</span>
                         </label>
                         <div class="flex gap-1.5 justify-end">
-                            <button type="submit" class="px-2.5 py-1.5 rounded bg-teal-700 text-white font-semibold">{{ __('ui.common.save') }}</button>
+                            <button type="submit" class="px-2.5 py-1.5 rounded bg-blue-700 text-white font-semibold">{{ __('ui.common.save') }}</button>
                         </div>
                     </form>
                     <div class="flex justify-between items-center text-[11px] text-slate-500">

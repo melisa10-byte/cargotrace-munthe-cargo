@@ -7,45 +7,45 @@
 @php $summary = $metrics['summary']; @endphp
 
 <!-- KPI Cards -->
-<div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
-    <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
-        <div class="text-xs font-semibold uppercase text-slate-500">{{ __('ui.dashboard.total_shipments') }}</div>
-        <div class="mt-2 text-2xl font-bold text-slate-900">{{ $summary['total_shipments'] }}</div>
-        <div class="mt-1 text-xs text-slate-500">{{ __('ui.dashboard.live_count') }}</div>
+<div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
+    <div class="bg-white rounded-xl border border-slate-200 p-3.5 sm:p-4 shadow-sm">
+        <div class="text-[11px] sm:text-xs font-semibold uppercase text-slate-500">{{ __('ui.dashboard.total_shipments') }}</div>
+        <div class="mt-1.5 sm:mt-2 text-xl sm:text-2xl font-bold text-slate-900">{{ $summary['total_shipments'] }}</div>
+        <div class="mt-1 text-[11px] sm:text-xs text-slate-500">{{ __('ui.dashboard.live_count') }}</div>
     </div>
-    <div class="bg-white rounded-xl border border-teal-100 p-4 shadow-sm">
-        <div class="text-xs font-semibold uppercase text-teal-600">{{ __('ui.dashboard.in_transit') }}</div>
-        <div class="mt-2 text-2xl font-bold text-teal-700">{{ $summary['in_transit'] }}</div>
-        <div class="mt-1 text-xs text-slate-500">{{ __('ui.dashboard.active_on_route') }}</div>
+    <div class="bg-white rounded-xl border border-blue-100 p-3.5 sm:p-4 shadow-sm">
+        <div class="text-[11px] sm:text-xs font-semibold uppercase text-blue-600">{{ __('ui.dashboard.in_transit') }}</div>
+        <div class="mt-1.5 sm:mt-2 text-xl sm:text-2xl font-bold text-blue-700">{{ $summary['in_transit'] }}</div>
+        <div class="mt-1 text-[11px] sm:text-xs text-slate-500">{{ __('ui.dashboard.active_on_route') }}</div>
     </div>
-    <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
-        <div class="text-xs font-semibold uppercase text-emerald-600">{{ __('ui.dashboard.delivered') }}</div>
-        <div class="mt-2 text-2xl font-bold text-emerald-700">{{ $summary['delivered'] }}</div>
-        <div class="mt-1 text-xs text-slate-500">{{ __('ui.dashboard.completed_lifecycle') }}</div>
+    <div class="bg-white rounded-xl border border-slate-200 p-3.5 sm:p-4 shadow-sm">
+        <div class="text-[11px] sm:text-xs font-semibold uppercase text-emerald-600">{{ __('ui.dashboard.delivered') }}</div>
+        <div class="mt-1.5 sm:mt-2 text-xl sm:text-2xl font-bold text-emerald-700">{{ $summary['delivered'] }}</div>
+        <div class="mt-1 text-[11px] sm:text-xs text-slate-500">{{ __('ui.dashboard.completed_lifecycle') }}</div>
     </div>
-    <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
-        <div class="text-xs font-semibold uppercase text-amber-600">{{ __('ui.dashboard.delayed') }}</div>
-        <div class="mt-2 text-2xl font-bold text-amber-700">{{ $summary['delayed'] }}</div>
-        <div class="mt-1 text-xs text-slate-500">{{ __('ui.dashboard.delay_rate') }}: <strong>{{ $summary['delay_rate'] }}%</strong></div>
+    <div class="bg-white rounded-xl border border-slate-200 p-3.5 sm:p-4 shadow-sm">
+        <div class="text-[11px] sm:text-xs font-semibold uppercase text-amber-600">{{ __('ui.dashboard.delayed') }}</div>
+        <div class="mt-1.5 sm:mt-2 text-xl sm:text-2xl font-bold text-amber-700">{{ $summary['delayed'] }}</div>
+        <div class="mt-1 text-[11px] sm:text-xs text-slate-500">{{ __('ui.dashboard.delay_rate') }}: <strong>{{ $summary['delay_rate'] }}%</strong></div>
     </div>
-    <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
-        <div class="text-xs font-semibold uppercase text-rose-600">{{ __('ui.dashboard.open_exceptions') }}</div>
-        <div class="mt-2 text-2xl font-bold text-rose-700">{{ $summary['open_exceptions'] }}</div>
-        <div class="mt-1 text-xs text-slate-500">{{ __('ui.dashboard.exception_rate') }}: <strong>{{ $summary['exception_rate'] }}%</strong></div>
+    <div class="col-span-2 sm:col-span-1 bg-white rounded-xl border border-slate-200 p-3.5 sm:p-4 shadow-sm">
+        <div class="text-[11px] sm:text-xs font-semibold uppercase text-rose-600">{{ __('ui.dashboard.open_exceptions') }}</div>
+        <div class="mt-1.5 sm:mt-2 text-xl sm:text-2xl font-bold text-rose-700">{{ $summary['open_exceptions'] }}</div>
+        <div class="mt-1 text-[11px] sm:text-xs text-slate-500">{{ __('ui.dashboard.exception_rate') }}: <strong>{{ $summary['exception_rate'] }}%</strong></div>
     </div>
 </div>
 
 <!-- Active Delay Threshold Policy Banner -->
-<div class="bg-gradient-to-r from-emerald-900 to-teal-800 text-teal-50 rounded-xl p-4 flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm shadow-sm">
+<div class="bg-blue-900 text-blue-100 rounded-xl p-4 flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm shadow-sm">
     <div>
-        <span class="font-semibold text-amber-300">{{ __('ui.dashboard.active_delay_rule') }}</span>
+        <span class="font-semibold text-white">{{ __('ui.dashboard.active_delay_rule') }}</span>
         {{ __('ui.dashboard.alert_threshold') }} &gt; <strong>{{ $thresholds['threshold_hours'] }}h</strong> |
         LOW: &le; {{ $thresholds['low_max_hours'] }}h |
         MEDIUM: &gt;{{ $thresholds['low_max_hours'] }}–{{ $thresholds['medium_max_hours'] }}h |
         HIGH: &gt;{{ $thresholds['medium_max_hours'] }}h
     </div>
     @if (auth()->user()->isAdmin())
-        <a href="{{ route('admin.users.index') }}" class="text-amber-200 hover:text-white font-semibold">{{ __('ui.dashboard.configure_thresholds') }} &rarr;</a>
+        <a href="{{ route('admin.users.index') }}" class="text-blue-200 hover:text-white font-semibold">{{ __('ui.dashboard.configure_thresholds') }} &rarr;</a>
     @endif
 </div>
 
@@ -71,9 +71,34 @@
     <div class="lg:col-span-2 bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
         <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between">
             <h2 class="text-sm font-bold text-slate-900">{{ __('ui.dashboard.recent_shipments') }}</h2>
-            <a href="{{ route('shipments.index') }}" class="text-xs font-semibold text-teal-600 hover:text-teal-700">{{ __('ui.dashboard.view_all') }} &rarr;</a>
+            <a href="{{ route('shipments.index') }}" class="text-xs font-semibold text-blue-600 hover:text-blue-700">{{ __('ui.dashboard.view_all') }} &rarr;</a>
         </div>
-        <div class="overflow-x-auto">
+        <!-- Mobile Cards -->
+        <div class="md:hidden divide-y divide-slate-100">
+            @forelse ($metrics['recent_shipments'] as $shipment)
+                <a href="{{ route('shipments.show', $shipment) }}" class="block p-4 hover:bg-slate-50 space-y-1.5">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="font-bold text-sm text-blue-700">{{ $shipment->shipment_number }}</span>
+                        <x-status-badge :value="$shipment->current_status" type="status" />
+                    </div>
+                    <div class="text-xs text-slate-600">
+                        {{ $shipment->origin->code }} &rarr; {{ $shipment->destination->code }} &bull; {{ $shipment->carrier->name }}
+                    </div>
+                    <div class="text-xs">
+                        @if ($shipment->is_delayed)
+                            <x-status-badge :value="$shipment->delay_severity . ' (' . $shipment->delay_hours . 'h)'" type="delay" />
+                        @else
+                            <span class="text-emerald-700 font-medium">{{ __('ui.common.on_time') }}</span>
+                        @endif
+                    </div>
+                </a>
+            @empty
+                <div class="p-6 text-center text-sm text-slate-500">{{ __('ui.dashboard.no_shipments') }}</div>
+            @endforelse
+        </div>
+
+        <!-- Desktop Table -->
+        <div class="hidden md:block overflow-x-auto">
             <table class="min-w-full divide-y divide-slate-200 text-sm">
                 <thead class="bg-slate-50 text-xs uppercase text-slate-500">
                     <tr>
@@ -86,7 +111,7 @@
                 <tbody class="divide-y divide-slate-100">
                     @forelse ($metrics['recent_shipments'] as $shipment)
                         <tr class="hover:bg-slate-50">
-                            <td class="px-4 py-3 font-semibold text-teal-700">
+                            <td class="px-4 py-3 font-semibold text-blue-700">
                                 <a href="{{ route('shipments.show', $shipment) }}" class="hover:underline">{{ $shipment->shipment_number }}</a>
                                 <div class="text-xs font-normal text-slate-500">{{ $shipment->carrier->name }}</div>
                             </td>
@@ -118,13 +143,13 @@
     <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
         <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between">
             <h2 class="text-sm font-bold text-slate-900">{{ __('ui.dashboard.recent_exceptions') }}</h2>
-            <a href="{{ route('exceptions.index') }}" class="text-xs font-semibold text-teal-600 hover:text-teal-700">{{ __('ui.dashboard.manage') }} &rarr;</a>
+            <a href="{{ route('exceptions.index') }}" class="text-xs font-semibold text-blue-600 hover:text-blue-700">{{ __('ui.dashboard.manage') }} &rarr;</a>
         </div>
         <div class="divide-y divide-slate-100">
             @forelse ($metrics['recent_exceptions'] as $ex)
                 <div class="p-4 text-sm space-y-1">
                     <div class="flex items-center justify-between gap-2">
-                        <a href="{{ route('shipments.show', $ex->shipment) }}" class="font-semibold text-slate-900 hover:text-teal-700">
+                        <a href="{{ route('shipments.show', $ex->shipment) }}" class="font-semibold text-slate-900 hover:text-blue-700">
                             {{ $ex->shipment->shipment_number }}
                         </a>
                         <x-status-badge :value="$ex->status" type="exception_status" />
@@ -154,7 +179,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 labels: Object.keys(statusData),
                 datasets: [{
                     data: Object.values(statusData),
-                    backgroundColor: ['#64748b', '#d97706', '#f59e0b', '#0d9488', '#10b981'],
+                    backgroundColor: ['#64748b', '#6366f1', '#f59e0b', '#2563eb', '#10b981'],
                     borderWidth: 1,
                 }]
             },
@@ -175,7 +200,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 datasets: [{
                     label: @json(__('ui.nav.shipments')),
                     data: carrierData.map(c => c.count),
-                    backgroundColor: '#0d9488',
+                    backgroundColor: '#2563eb',
                     borderRadius: 6,
                 }]
             },

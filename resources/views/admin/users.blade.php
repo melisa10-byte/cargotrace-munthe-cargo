@@ -23,7 +23,7 @@
             <label class="block text-xs font-semibold text-slate-600 mb-1">{{ __('ui.admin.medium_max_h') }}</label>
             <input type="number" step="0.5" min="2" name="medium_delay_max_hours" value="{{ $thresholds['medium_max_hours'] }}" required class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
         </div>
-        <button type="submit" class="px-4 py-2 rounded-lg bg-teal-700 hover:bg-teal-800 text-white font-semibold text-sm">
+        <button type="submit" class="px-4 py-2 rounded-lg bg-blue-700 hover:bg-blue-800 text-white font-semibold text-sm">
             {{ __('ui.admin.save_recalc') }}
         </button>
     </form>
@@ -45,7 +45,7 @@
             <input type="text" name="company_name" placeholder="{{ __('ui.auth.company') }} ({{ __('ui.common.optional') }})" class="w-full rounded-lg border border-slate-300 px-3 py-2">
             <input type="text" name="phone" placeholder="{{ __('ui.auth.phone') }} ({{ __('ui.common.optional') }})" class="w-full rounded-lg border border-slate-300 px-3 py-2">
             <input type="password" name="password" required placeholder="{{ __('ui.auth.password_min') }}" class="w-full rounded-lg border border-slate-300 px-3 py-2">
-            <button type="submit" class="w-full py-2 rounded-lg bg-teal-600 hover:bg-teal-700 text-white font-semibold">{{ __('ui.admin.create_user') }}</button>
+            <button type="submit" class="w-full py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-semibold">{{ __('ui.admin.create_user') }}</button>
         </form>
     </div>
 
@@ -61,7 +61,7 @@
                         <option value="{{ $role }}" @selected(request('role') === $role)>{{ $role }}</option>
                     @endforeach
                 </select>
-                <button type="submit" class="px-3 py-1.5 rounded-lg bg-teal-700 text-white text-xs font-semibold">{{ __('ui.common.filter') }}</button>
+                <button type="submit" class="px-3 py-1.5 rounded-lg bg-blue-700 text-white text-xs font-semibold">{{ __('ui.common.filter') }}</button>
             </form>
         </div>
 
@@ -81,7 +81,7 @@
                         <input type="checkbox" name="is_active" value="1" @checked($u->is_active)>
                         <span>{{ __('ui.common.active') }}</span>
                     </label>
-                    <button type="submit" class="px-2.5 py-1.5 rounded bg-teal-700 text-white font-semibold">{{ __('ui.common.save') }}</button>
+                    <button type="submit" class="px-2.5 py-1.5 rounded bg-blue-700 text-white font-semibold">{{ __('ui.common.save') }}</button>
                 </form>
             @endforeach
         </div>

@@ -88,14 +88,64 @@
         <div class="text-xs text-slate-500">{{ __('ui.shipments.showing_total', ['total' => $shipments->total()]) }}</div>
         <div class="flex gap-2">
             <a href="{{ route('shipments.index') }}" class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-50">{{ __('ui.common.reset') }}</a>
-            <button type="submit" class="px-4 py-1.5 rounded-lg bg-teal-700 hover:bg-teal-800 text-white text-xs font-semibold">{{ __('ui.common.apply_filters') }}</button>
+            <button type="submit" class="px-4 py-1.5 rounded-lg bg-blue-700 hover:bg-blue-800 text-white text-xs font-semibold">{{ __('ui.common.apply_filters') }}</button>
         </div>
     </div>
 </form>
 
-<!-- Shipments Table -->
+<!-- Shipments List (Mobile Cards + Desktop Table) -->
 <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
-    <div class="overflow-x-auto">
+    <!-- Mobile Card View -->
+    <div class="md:hidden divide-y divide-slate-100">
+        @forelse ($shipments as $shipment)
+            <div class="p-4 space-y-2.5">
+                <div class="flex items-start justify-between gap-2">
+                    <div>
+                        <a href="{{ route('shipments.show', $shipment) }}" class="font-bold text-sm text-blue-700 hover:underline">{{ $shipment->shipment_number }}</a>
+                        <div class="text-xs text-slate-500">{{ $shipment->cargo_type }} ({{ $shipment->weight }} kg)</div>
+                    </div>
+                    <x-status-badge :value="$shipment->current_status" type="status" />
+                </div>
+
+                <div class="grid grid-cols-2 gap-2 text-xs text-slate-600 bg-slate-50 rounded-lg p-2.5">
+                    <div>
+                        <span class="text-[11px] text-slate-400 block">{{ __('ui.shipments.col_route') }}</span>
+                        <span class="font-semibold text-slate-800">{{ $shipment->origin->code }} &rarr; {{ $shipment->destination->code }}</span>
+                    </div>
+                    <div>
+                        <span class="text-[11px] text-slate-400 block">{{ __('ui.shipments.carrier') }}</span>
+                        <span class="font-medium text-slate-800">{{ $shipment->carrier->name }}</span>
+                    </div>
+                    <div>
+                        <span class="text-[11px] text-slate-400 block">ETA</span>
+                        <span>{{ $shipment->estimated_arrival?->format('Y-m-d H:i') ?? '-' }}</span>
+                    </div>
+                    <div>
+                        <span class="text-[11px] text-slate-400 block">{{ __('ui.shipments.delay_status') }}</span>
+                        @if ($shipment->is_delayed)
+                            <x-status-badge :value="$shipment->delay_severity . ' +' . $shipment->delay_hours . 'h'" type="delay" />
+                        @else
+                            <span class="text-emerald-700 font-medium">{{ __('ui.common.on_time') }}</span>
+                        @endif
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap gap-2 text-xs font-semibold pt-1">
+                    <a href="{{ route('shipments.show', $shipment) }}" class="px-2.5 py-1.5 rounded-lg bg-blue-50 text-blue-700">{{ __('ui.common.detail') }}</a>
+                    <a href="{{ route('shipments.timeline', $shipment) }}" class="px-2.5 py-1.5 rounded-lg bg-indigo-50 text-indigo-700">{{ __('ui.shipments.timeline') }}</a>
+                    <a href="{{ route('shipments.map', $shipment) }}" class="px-2.5 py-1.5 rounded-lg bg-emerald-50 text-emerald-700">{{ __('ui.shipments.map') }}</a>
+                    @if (auth()->user()->hasRole('admin', 'operator'))
+                        <a href="{{ route('shipments.edit', $shipment) }}" class="px-2.5 py-1.5 rounded-lg bg-slate-100 text-slate-700">{{ __('ui.common.edit') }}</a>
+                    @endif
+                </div>
+            </div>
+        @empty
+            <div class="p-6 text-center text-sm text-slate-500">{{ __('ui.shipments.none_matched') }}</div>
+        @endforelse
+    </div>
+
+    <!-- Desktop Table View -->
+    <div class="hidden md:block overflow-x-auto">
         <table class="min-w-full divide-y divide-slate-200 text-sm">
             <thead class="bg-slate-50 text-xs uppercase text-slate-500">
                 <tr>
@@ -112,7 +162,7 @@
                 @forelse ($shipments as $shipment)
                     <tr class="hover:bg-slate-50">
                         <td class="px-4 py-3">
-                            <a href="{{ route('shipments.show', $shipment) }}" class="font-bold text-teal-700 hover:underline">{{ $shipment->shipment_number }}</a>
+                            <a href="{{ route('shipments.show', $shipment) }}" class="font-bold text-blue-700 hover:underline">{{ $shipment->shipment_number }}</a>
                             <div class="text-xs text-slate-500">Ref: {{ $shipment->reference_number ?: '-' }}</div>
                             <div class="text-xs text-slate-400">{{ $shipment->cargo_type }} ({{ $shipment->weight }} kg)</div>
                         </td>
@@ -143,7 +193,7 @@
                             @endif
                         </td>
                         <td class="px-4 py-3 text-right whitespace-nowrap text-xs space-x-2">
-                            <a href="{{ route('shipments.show', $shipment) }}" class="text-teal-600 hover:underline font-semibold">{{ __('ui.common.detail') }}</a>
+                            <a href="{{ route('shipments.show', $shipment) }}" class="text-blue-600 hover:underline font-semibold">{{ __('ui.common.detail') }}</a>
                             <a href="{{ route('shipments.timeline', $shipment) }}" class="text-indigo-600 hover:underline font-semibold">{{ __('ui.shipments.timeline') }}</a>
                             <a href="{{ route('shipments.map', $shipment) }}" class="text-emerald-600 hover:underline font-semibold">{{ __('ui.shipments.map') }}</a>
                             @if (auth()->user()->hasRole('admin', 'operator'))
